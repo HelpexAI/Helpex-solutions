@@ -20,6 +20,7 @@ import {
   Activity,
   HeartPulse,
 } from "lucide-react";
+import ClinicShowcaseSection from "@/components/ClinicShowcaseSection";
 
 export const metadata: Metadata = {
   title: "Medical & Dental Clinic Web Development | HelpexAI Solutions",
@@ -119,7 +120,10 @@ export default function ClinicsPage() {
         </div>
       </section>
 
-      {/* 2. Why Healthcare Providers Choose Us */}
+      {/* 2. Interactive Live Clinic Showcase */}
+      <ClinicShowcaseSection />
+
+      {/* 3. Why Healthcare Providers Choose Us */}
       <section className="py-16 sm:py-20 bg-brand-surface border-y border-brand-border">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto">
