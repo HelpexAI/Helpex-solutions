@@ -6,13 +6,13 @@ import WhatsAppFloat from "@/components/WhatsAppFloat";
 import { siteConfig } from "@/data/siteConfig";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://helpexsolutions.com"),
+  metadataBase: new URL("https://helpexai.com"),
   title: {
     default: `${siteConfig.agencyName} | Custom Restaurant Web Development Agency`,
     template: `%s | ${siteConfig.agencyName}`,
   },
   description:
-    "Helpex Solutions personally designs, builds, and launches bespoke digital menu websites with instant WhatsApp checkout and table QR codes for restaurants and cafes. 100% custom developed, zero food aggregator commissions.",
+    "HelpexAI Solutions personally designs, builds, and launches bespoke digital menu websites with instant WhatsApp checkout and table QR codes for restaurants and cafes. 100% custom developed, zero food aggregator commissions.",
   keywords: [
     "restaurant web development agency",
     "custom restaurant website",
@@ -20,14 +20,14 @@ export const metadata: Metadata = {
     "digital restaurant menu design",
     "QR code table menu Pakistan",
     "bespoke restaurant web design",
-    "Helpex Solutions",
+    "HelpexAI Solutions",
   ],
   authors: [{ name: siteConfig.agencyName }],
   creator: siteConfig.agencyName,
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: "https://helpexsolutions.com",
+    url: "https://helpexai.com",
     title: `${siteConfig.agencyName} | Custom Restaurant Web Development Agency`,
     description:
       "We design & build custom websites for restaurants and cafes with table QR codes and direct WhatsApp ordering.",
@@ -59,6 +59,7 @@ export default function RootLayout({
     email: siteConfig.supportEmail,
     address: {
       "@type": "PostalAddress",
+      streetAddress: "I-10",
       addressLocality: "Islamabad",
       addressRegion: "Federal Capital",
       addressCountry: "PK",

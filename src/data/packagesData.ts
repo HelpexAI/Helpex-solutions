@@ -253,7 +253,7 @@ export const packagesData: PackageDetail[] = [
     whatsNotIncluded: [
       {
         title: "Initial Website Development",
-        desc: "This is an ongoing service add-on for clients with an existing website developed by Helpex Solutions."
+        desc: "This is an ongoing service add-on for clients with an existing website developed by HelpexAI Solutions."
       }
     ],
     priceBreakdown: [

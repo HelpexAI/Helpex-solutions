@@ -166,7 +166,7 @@ export default function ContactSection() {
               type="text"
               value={customMsg}
               onChange={(e) => setCustomMsg(e.target.value)}
-              placeholder="e.g. Hi! I run a cafe in Islamabad with 15 tables. I need a WhatsApp menu with table QR codes..."
+              placeholder="e.g. Hi! I run a cafe in I-10 Islamabad with 15 tables. I need a WhatsApp menu with table QR codes..."
               className="flex-1 rounded-xl border border-slate-700 bg-brand-dark px-4 py-3 text-sm text-white placeholder-slate-500 focus:border-emerald-500 focus:outline-none focus:ring-1 focus:ring-emerald-500"
             />
             <button
