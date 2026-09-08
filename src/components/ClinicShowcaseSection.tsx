@@ -20,28 +20,28 @@ export default function ClinicShowcaseSection() {
   return (
     <section
       id="clinic-demo"
-      className="py-20 sm:py-24 bg-brand-dark border-y border-brand-border relative overflow-hidden"
+      className="py-20 sm:py-24 bg-[#FAF8F5] dark:bg-[#0C0A09] border-y border-[#E7E5E4] dark:border-[#292524] relative overflow-hidden transition-colors"
     >
-      {/* Background Teal Ambient Glow */}
+      {/* Background Soft Ambient Glow */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[580px] h-[360px] bg-teal-500/10 blur-[130px] pointer-events-none rounded-full" />
       <div className="absolute -top-20 right-12 w-64 h-64 bg-cyan-500/5 blur-[100px] pointer-events-none rounded-full" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Header */}
         <div className="text-center max-w-3xl mx-auto mb-14">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-teal-500/10 border border-teal-500/30 text-teal-600 dark:text-teal-400 text-xs font-bold uppercase tracking-wider mb-4 shadow-sm shadow-teal-500/20">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-teal-500/10 border border-teal-500/30 text-teal-700 dark:text-teal-400 text-xs font-bold uppercase tracking-wider mb-4 shadow-sm shadow-teal-500/20">
             <Sparkles className="w-3.5 h-3.5 animate-pulse text-teal-600 dark:text-teal-400" />
             <span>Interactive Live Prototype</span>
           </div>
 
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-zinc-950 dark:text-white tracking-tight leading-tight">
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#1C1917] dark:text-[#F5F5F4] tracking-tight leading-tight">
             See the Patient Experience{" "}
-            <span className="bg-gradient-to-r from-teal-600 via-cyan-500 to-emerald-600 dark:from-teal-400 dark:via-cyan-300 dark:to-emerald-400 bg-clip-text text-transparent">
+            <span className="bg-gradient-to-r from-teal-600 via-cyan-600 to-emerald-600 dark:from-teal-400 dark:via-cyan-300 dark:to-emerald-400 bg-clip-text text-transparent">
               Before You Invest
             </span>
           </h2>
 
-          <p className="mt-4 text-base sm:text-lg text-zinc-600 dark:text-slate-400 leading-relaxed">
+          <p className="mt-4 text-base sm:text-lg text-[#57534E] dark:text-[#A8A29E] leading-relaxed">
             Test our live model for Al-Shifa Dental &amp; Medical Complex. Experience instant doctor filtering, transparent procedure pricing, and formatted WhatsApp reception triage.
           </p>
         </div>
@@ -50,75 +50,75 @@ export default function ClinicShowcaseSection() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
           {/* Left Column: Scope Card (7 Cols) */}
           <div className="lg:col-span-7 space-y-6">
-            <div className="bg-brand-surface border border-brand-border rounded-3xl p-6 sm:p-8 hover:border-teal-500/30 transition-all shadow-xl">
+            <div className="bg-[#FFFFFF] dark:bg-[#1C1917] border border-[#E7E5E4] dark:border-[#292524] rounded-3xl p-6 sm:p-8 hover:border-teal-500/40 dark:hover:border-teal-500/40 transition-all shadow-xl shadow-stone-900/5 dark:shadow-black/40">
               <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
                 <div>
-                  <span className="text-xs font-bold uppercase tracking-wider text-teal-600 dark:text-teal-400">
+                  <span className="text-xs font-bold uppercase tracking-wider text-[#78716C] dark:text-[#A8A29E]">
                     Live Healthcare Showcase
                   </span>
-                  <h3 className="text-2xl sm:text-3xl font-bold text-zinc-950 dark:text-white mt-1">
+                  <h3 className="text-2xl sm:text-3xl font-bold text-[#1C1917] dark:text-[#F5F5F4] mt-1">
                     Al-Shifa Executive Medical Suite
                   </h3>
                 </div>
-                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-teal-500/15 text-teal-600 dark:text-teal-400 border border-teal-500/30">
+                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-teal-500/15 text-teal-700 dark:text-teal-300 border border-teal-500/30">
                   <span className="w-2 h-2 rounded-full bg-teal-500 animate-ping" />
                   <span>Live &amp; Synced to KV</span>
                 </div>
               </div>
 
-              <p className="text-zinc-600 dark:text-slate-400 text-sm leading-relaxed mb-6">
+              <p className="text-[#57534E] dark:text-[#A8A29E] text-sm leading-relaxed mb-6">
                 Modeled after Islamabad&apos;s leading private dental and aesthetic practices. Solves the #1 reception problem: fielding dozens of repetitive calls daily just to state consultation fees and doctor timings.
               </p>
 
               {/* 4 Feature Badges */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 mb-8">
-                <div className="flex items-start gap-3 p-3.5 rounded-2xl bg-brand-elevated border border-brand-border">
-                  <div className="p-2 rounded-xl bg-teal-500/10 text-teal-600 dark:text-teal-400 shrink-0">
+                <div className="flex items-start gap-3 p-3.5 rounded-2xl bg-[#F5F5F4] dark:bg-[#292524] border border-[#E7E5E4] dark:border-[#44403C]">
+                  <div className="p-2 rounded-xl bg-teal-500/10 text-teal-700 dark:text-teal-400 shrink-0">
                     <Calendar className="w-4 h-4" />
                   </div>
                   <div>
-                    <h4 className="text-sm font-semibold text-zinc-950 dark:text-white">Pre-Triage WhatsApp Form</h4>
-                    <p className="text-xs text-zinc-600 dark:text-slate-400 mt-0.5">Captures name, age, symptoms, and slot before dispatch.</p>
+                    <h4 className="text-sm font-semibold text-[#1C1917] dark:text-[#F5F5F4]">Pre-Triage WhatsApp Form</h4>
+                    <p className="text-xs text-[#78716C] dark:text-[#A8A29E] mt-0.5">Captures name, age, symptoms, and slot before dispatch.</p>
                   </div>
                 </div>
 
-                <div className="flex items-start gap-3 p-3.5 rounded-2xl bg-brand-elevated border border-brand-border">
-                  <div className="p-2 rounded-xl bg-cyan-500/10 text-cyan-600 dark:text-cyan-400 shrink-0">
+                <div className="flex items-start gap-3 p-3.5 rounded-2xl bg-[#F5F5F4] dark:bg-[#292524] border border-[#E7E5E4] dark:border-[#44403C]">
+                  <div className="p-2 rounded-xl bg-cyan-500/10 text-cyan-700 dark:text-cyan-400 shrink-0">
                     <Clock className="w-4 h-4" />
                   </div>
                   <div>
-                    <h4 className="text-sm font-semibold text-zinc-950 dark:text-white">Live On/Off Duty Toggles</h4>
-                    <p className="text-xs text-zinc-600 dark:text-slate-400 mt-0.5">Reception toggles doctor availability in 2 seconds.</p>
+                    <h4 className="text-sm font-semibold text-[#1C1917] dark:text-[#F5F5F4]">Live On/Off Duty Toggles</h4>
+                    <p className="text-xs text-[#78716C] dark:text-[#A8A29E] mt-0.5">Reception toggles doctor availability in 2 seconds.</p>
                   </div>
                 </div>
 
-                <div className="flex items-start gap-3 p-3.5 rounded-2xl bg-brand-elevated border border-brand-border">
-                  <div className="p-2 rounded-xl bg-teal-500/10 text-teal-600 dark:text-teal-400 shrink-0">
+                <div className="flex items-start gap-3 p-3.5 rounded-2xl bg-[#F5F5F4] dark:bg-[#292524] border border-[#E7E5E4] dark:border-[#44403C]">
+                  <div className="p-2 rounded-xl bg-teal-500/10 text-teal-700 dark:text-teal-400 shrink-0">
                     <ShieldCheck className="w-4 h-4" />
                   </div>
                   <div>
-                    <h4 className="text-sm font-semibold text-zinc-950 dark:text-white">Transparent Procedure Fees</h4>
-                    <p className="text-xs text-zinc-600 dark:text-slate-400 mt-0.5">Displays treatment estimates (implants, root canals, facials).</p>
+                    <h4 className="text-sm font-semibold text-[#1C1917] dark:text-[#F5F5F4]">Transparent Procedure Fees</h4>
+                    <p className="text-xs text-[#78716C] dark:text-[#A8A29E] mt-0.5">Displays treatment estimates (implants, root canals, facials).</p>
                   </div>
                 </div>
 
-                <div className="flex items-start gap-3 p-3.5 rounded-2xl bg-brand-elevated border border-brand-border">
-                  <div className="p-2 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 shrink-0">
+                <div className="flex items-start gap-3 p-3.5 rounded-2xl bg-[#F5F5F4] dark:bg-[#292524] border border-[#E7E5E4] dark:border-[#44403C]">
+                  <div className="p-2 rounded-xl bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 shrink-0">
                     <Zap className="w-4 h-4" />
                   </div>
                   <div>
-                    <h4 className="text-sm font-semibold text-zinc-950 dark:text-white">Reception Desk Standee</h4>
-                    <p className="text-xs text-zinc-600 dark:text-slate-400 mt-0.5">Includes high-res printable 4x6 acrylic counter QR card.</p>
+                    <h4 className="text-sm font-semibold text-[#1C1917] dark:text-[#F5F5F4]">Reception Desk Standee</h4>
+                    <p className="text-xs text-[#78716C] dark:text-[#A8A29E] mt-0.5">Includes high-res printable 4x6 acrylic counter QR card.</p>
                   </div>
                 </div>
               </div>
 
               {/* Checklist */}
-              <div className="border-t border-brand-border pt-5 mb-7">
-                <p className="text-xs font-medium uppercase tracking-wider text-zinc-500 dark:text-slate-400 mb-3">
+              <div className="border-t border-[#E7E5E4] dark:border-[#292524] pt-5 mb-7">
+                <p className="text-xs font-medium uppercase tracking-wider text-[#78716C] dark:text-[#A8A29E] mb-3">
                   Included in Live Demonstration:
                 </p>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-zinc-700 dark:text-slate-300">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-[#57534E] dark:text-[#A8A29E]">
                   <div className="flex items-center gap-2">
                     <CheckCircle2 className="w-4 h-4 text-teal-600 dark:text-teal-400 shrink-0" />
                     <span>Specialist filters (Dental, Derm, Medicine)</span>
@@ -154,10 +154,10 @@ export default function ClinicShowcaseSection() {
                   href={sampleAdminUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2 px-6 py-4 rounded-xl bg-brand-elevated hover:bg-brand-surface text-zinc-800 dark:text-slate-200 font-bold text-xs sm:text-sm border border-brand-border hover:border-teal-500/40 transition-all hover:-translate-y-0.5"
+                  className="inline-flex items-center justify-center gap-2 px-6 py-4 rounded-xl bg-[#F5F5F4] dark:bg-[#292524] hover:bg-[#FFFFFF] dark:hover:bg-[#1C1917] text-[#1C1917] dark:text-[#F5F5F4] font-bold text-xs sm:text-sm border border-[#E7E5E4] dark:border-[#44403C] hover:border-teal-500/40 transition-all hover:-translate-y-0.5 shadow-sm"
                 >
                   <span>Test Staff Reception Portal</span>
-                  <ArrowRight className="w-4 h-4 text-zinc-500 dark:text-zinc-400" />
+                  <ArrowRight className="w-4 h-4 text-[#78716C] dark:text-[#A8A29E]" />
                 </a>
               </div>
             </div>
@@ -172,54 +172,54 @@ export default function ClinicShowcaseSection() {
               </div>
 
               {/* Screen Frame */}
-              <div className="relative rounded-[34px] overflow-hidden border border-[#E7E5E4] bg-[#FAF8F5] text-[#1C1917]">
+              <div className="relative rounded-[34px] overflow-hidden border border-[#E7E5E4] dark:border-[#292524] bg-[#FAF8F5] dark:bg-[#0C0A09] text-[#1C1917] dark:text-[#F5F5F4] transition-colors">
                 {/* Emergency Top Banner */}
-                <div className="pt-8 pb-1.5 px-3 bg-[#F5F5F4] border-b border-[#E7E5E4] text-[9px] font-bold text-teal-800 text-center truncate">
+                <div className="pt-8 pb-1.5 px-3 bg-[#F5F5F4] dark:bg-[#1C1917] border-b border-[#E7E5E4] dark:border-[#292524] text-[9px] font-bold text-teal-800 dark:text-teal-300 text-center truncate">
                   ⚡ Dental Trauma Care open until 11 PM
                 </div>
 
                 {/* Header */}
-                <div className="p-3 bg-[#FFFFFF] border-b border-[#E7E5E4] flex items-center justify-between">
+                <div className="p-3 bg-[#FFFFFF] dark:bg-[#1C1917] border-b border-[#E7E5E4] dark:border-[#292524] flex items-center justify-between">
                   <div className="flex items-center gap-2">
-                    <div className="p-1.5 rounded-lg bg-teal-50 text-teal-700 border border-teal-100">
+                    <div className="p-1.5 rounded-lg bg-teal-50 dark:bg-teal-900/30 text-teal-700 dark:text-teal-400 border border-teal-100 dark:border-teal-800">
                       <Stethoscope className="w-3.5 h-3.5" />
                     </div>
                     <div>
-                      <p className="text-[10px] font-black text-[#1C1917]">AL-SHIFA COMPLEX</p>
-                      <p className="text-[8px] text-[#78716C]">F-10 Markaz Islamabad</p>
+                      <p className="text-[10px] font-black text-[#1C1917] dark:text-[#F5F5F4]">AL-SHIFA COMPLEX</p>
+                      <p className="text-[8px] text-[#78716C] dark:text-[#A8A29E]">F-10 Markaz Islamabad</p>
                     </div>
                   </div>
-                  <span className="px-1.5 py-0.5 rounded text-[8px] font-bold bg-teal-50 text-teal-700 border border-teal-200">
+                  <span className="px-1.5 py-0.5 rounded text-[8px] font-bold bg-teal-50 dark:bg-teal-900/40 text-teal-700 dark:text-teal-300 border border-teal-200 dark:border-teal-800">
                     OPD OPEN
                   </span>
                 </div>
 
                 {/* Specialties Pill Bar */}
-                <div className="flex gap-1.5 px-3 py-2 bg-[#F5F5F4] border-b border-[#E7E5E4] text-[9px]">
+                <div className="flex gap-1.5 px-3 py-2 bg-[#F5F5F4] dark:bg-[#1C1917] border-b border-[#E7E5E4] dark:border-[#292524] text-[9px]">
                   <span className="px-2.5 py-0.5 rounded-full bg-teal-600 text-white font-extrabold shadow-sm">All</span>
-                  <span className="px-2.5 py-0.5 rounded-full bg-[#FFFFFF] border border-[#E7E5E4] text-[#57534E] font-medium">Dental</span>
-                  <span className="px-2.5 py-0.5 rounded-full bg-[#FFFFFF] border border-[#E7E5E4] text-[#57534E] font-medium">Dermatology</span>
+                  <span className="px-2.5 py-0.5 rounded-full bg-[#FFFFFF] dark:bg-[#292524] border border-[#E7E5E4] dark:border-[#44403C] text-[#57534E] dark:text-[#A8A29E] font-medium">Dental</span>
+                  <span className="px-2.5 py-0.5 rounded-full bg-[#FFFFFF] dark:bg-[#292524] border border-[#E7E5E4] dark:border-[#44403C] text-[#57534E] dark:text-[#A8A29E] font-medium">Dermatology</span>
                 </div>
 
                 {/* Doctor Cards */}
-                <div className="p-3 space-y-2.5 bg-[#FAF8F5]">
+                <div className="p-3 space-y-2.5 bg-[#FAF8F5] dark:bg-[#0C0A09]">
                   {/* Doctor 1 */}
-                  <div className="p-2.5 rounded-2xl bg-[#FFFFFF] border border-[#E7E5E4] shadow-sm">
+                  <div className="p-2.5 rounded-2xl bg-[#FFFFFF] dark:bg-[#1C1917] border border-[#E7E5E4] dark:border-[#292524] shadow-sm">
                     <div className="flex items-center gap-2.5">
-                      <div className="w-10 h-10 rounded-xl bg-teal-50 border border-teal-100 text-lg flex items-center justify-center shrink-0">
+                      <div className="w-10 h-10 rounded-xl bg-teal-50 dark:bg-teal-900/30 border border-teal-100 dark:border-teal-800 text-lg flex items-center justify-center shrink-0">
                         👨‍⚕️
                       </div>
                       <div className="flex-1 min-w-0">
-                        <span className="text-[8px] font-bold uppercase text-teal-700">Cosmetic Dental</span>
-                        <p className="text-[10px] font-bold text-[#1C1917] truncate">Dr. Ahmed Bilal</p>
-                        <p className="text-[8px] text-[#78716C]">BDS, C-Implant (UK)</p>
+                        <span className="text-[8px] font-bold uppercase text-teal-700 dark:text-teal-400">Cosmetic Dental</span>
+                        <p className="text-[10px] font-bold text-[#1C1917] dark:text-[#F5F5F4] truncate">Dr. Ahmed Bilal</p>
+                        <p className="text-[8px] text-[#78716C] dark:text-[#A8A29E]">BDS, C-Implant (UK)</p>
                       </div>
                       <div className="text-right">
-                        <span className="text-[10px] font-black text-[#1C1917]">Rs. 2,500</span>
+                        <span className="text-[10px] font-black text-[#1C1917] dark:text-[#F5F5F4]">Rs. 2,500</span>
                       </div>
                     </div>
-                    <div className="mt-2 pt-2 border-t border-[#E7E5E4] flex items-center justify-between">
-                      <span className="text-[8px] text-[#57534E]">4 PM - 9 PM</span>
+                    <div className="mt-2 pt-2 border-t border-[#E7E5E4] dark:border-[#292524] flex items-center justify-between">
+                      <span className="text-[8px] text-[#57534E] dark:text-[#A8A29E]">4 PM - 9 PM</span>
                       <span className="text-[9px] font-bold px-2 py-0.5 rounded bg-teal-600 text-white shadow-sm">
                         Book Slot
                       </span>
@@ -227,22 +227,22 @@ export default function ClinicShowcaseSection() {
                   </div>
 
                   {/* Doctor 2 */}
-                  <div className="p-2.5 rounded-2xl bg-[#FFFFFF] border border-[#E7E5E4] shadow-sm">
+                  <div className="p-2.5 rounded-2xl bg-[#FFFFFF] dark:bg-[#1C1917] border border-[#E7E5E4] dark:border-[#292524] shadow-sm">
                     <div className="flex items-center gap-2.5">
-                      <div className="w-10 h-10 rounded-xl bg-cyan-50 border border-cyan-100 text-lg flex items-center justify-center shrink-0">
+                      <div className="w-10 h-10 rounded-xl bg-cyan-50 dark:bg-cyan-900/30 border border-cyan-100 dark:border-cyan-800 text-lg flex items-center justify-center shrink-0">
                         👩‍⚕️
                       </div>
                       <div className="flex-1 min-w-0">
-                        <span className="text-[8px] font-bold uppercase text-teal-700">Dermatology</span>
-                        <p className="text-[10px] font-bold text-[#1C1917] truncate">Dr. Sara Tariq</p>
-                        <p className="text-[8px] text-[#78716C]">MBBS, FCPS</p>
+                        <span className="text-[8px] font-bold uppercase text-teal-700 dark:text-teal-400">Dermatology</span>
+                        <p className="text-[10px] font-bold text-[#1C1917] dark:text-[#F5F5F4] truncate">Dr. Sara Tariq</p>
+                        <p className="text-[8px] text-[#78716C] dark:text-[#A8A29E]">MBBS, FCPS</p>
                       </div>
                       <div className="text-right">
-                        <span className="text-[10px] font-black text-[#1C1917]">Rs. 3,000</span>
+                        <span className="text-[10px] font-black text-[#1C1917] dark:text-[#F5F5F4]">Rs. 3,000</span>
                       </div>
                     </div>
-                    <div className="mt-2 pt-2 border-t border-[#E7E5E4] flex items-center justify-between">
-                      <span className="text-[8px] text-[#57534E]">2 PM - 7 PM</span>
+                    <div className="mt-2 pt-2 border-t border-[#E7E5E4] dark:border-[#292524] flex items-center justify-between">
+                      <span className="text-[8px] text-[#57534E] dark:text-[#A8A29E]">2 PM - 7 PM</span>
                       <span className="text-[9px] font-bold px-2 py-0.5 rounded bg-teal-600 text-white shadow-sm">
                         Book Slot
                       </span>
@@ -251,7 +251,7 @@ export default function ClinicShowcaseSection() {
                 </div>
 
                 {/* Bottom Mockup Action */}
-                <div className="p-3 bg-[#FFFFFF] border-t border-[#E7E5E4] text-center">
+                <div className="p-3 bg-[#FFFFFF] dark:bg-[#1C1917] border-t border-[#E7E5E4] dark:border-[#292524] text-center">
                   <a
                     href={sampleClinicUrl}
                     target="_blank"
