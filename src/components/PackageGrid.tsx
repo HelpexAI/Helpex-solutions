@@ -1,4 +1,5 @@
 import { packagesData } from "@/data/packagesData";
+import { siteConfig } from "@/data/siteConfig";
 import PackageCard from "./PackageCard";
 
 export default function PackageGrid() {
@@ -8,13 +9,13 @@ export default function PackageGrid() {
         {/* Header */}
         <div className="text-center">
           <div className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3.5 py-1 text-xs font-semibold text-emerald-400">
-            <span>Transparent One-Time Pricing · Zero Hidden Costs</span>
+            <span>Bespoke Development · Fixed Project Scope · 0% Sales Cuts</span>
           </div>
           <h2 className="mt-3 text-2xl font-black tracking-tight text-white sm:text-4xl md:text-5xl">
-            Choose Your Restaurant&apos;s Digital Tier
+            Choose Your Agency Development Package
           </h2>
           <p className="mx-auto mt-4 max-w-3xl text-sm text-slate-300 sm:text-base md:text-lg">
-            Whether you run a single takeaway kiosk or an established multi-branch dining chain, our packages are built with complete scope transparency and zero recurring platform commissions.
+            Hire {siteConfig.agencyName} to build your standalone restaurant website. We personally design, code, test, and hand over your finished project with zero monthly software platform fees.
           </p>
         </div>
 
@@ -25,15 +26,15 @@ export default function PackageGrid() {
           ))}
         </div>
 
-        {/* Bottom Guarantee Banner */}
+        {/* Bottom Agency Consultation Banner */}
         <div className="mt-12 text-center">
           <p className="text-xs text-slate-400 sm:text-sm">
-            All one-time packages include initial QR generation, mobile checkout engine, and deployment. Need a custom franchise setup?{" "}
+            All one-time packages include custom frontend coding, WhatsApp order formatter logic, and QR code vector graphics. Need a multi-branch franchise architecture?{" "}
             <a
               href="#contact"
               className="font-semibold text-emerald-400 underline underline-offset-4 hover:text-emerald-300"
             >
-              Speak directly with our engineering team
+              Discuss your custom requirements directly with our developer
             </a>
             .
           </p>

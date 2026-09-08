@@ -1,11 +1,11 @@
 import Link from "next/link";
 import { siteConfig } from "@/data/siteConfig";
 import { getWhatsAppUrl } from "@/lib/utils";
-import { UtensilsCrossed, Shield, Zap, Heart, MessageCircle } from "lucide-react";
+import { Code2, Heart, MessageCircle, Zap } from "lucide-react";
 
 export default function Footer() {
   const whatsappUrl = getWhatsAppUrl(
-    `Hi ${siteConfig.agencyName}! I have an inquiry from your website footer.`
+    `Hi ${siteConfig.agencyName}! I have a question from your website footer.`
   );
 
   return (
@@ -15,8 +15,8 @@ export default function Footer() {
           {/* Col 1: Brand Pitch */}
           <div className="md:col-span-2">
             <Link href="/" className="inline-flex items-center gap-2">
-              <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-brand-elevated border border-emerald-500/30 text-emerald-400">
-                <UtensilsCrossed className="h-5 w-5" />
+              <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-brand-elevated border border-emerald-500/30 text-emerald-500">
+                <Code2 className="h-5 w-5" />
               </div>
               <span className="text-lg font-black tracking-tight text-white">
                 {siteConfig.agencyName}
@@ -27,34 +27,34 @@ export default function Footer() {
             </p>
             <div className="mt-4 inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 text-[11px] font-semibold text-emerald-400">
               <Zap className="h-3 w-3" />
-              <span>Engineered for speed with Next.js &amp; Cloudflare</span>
+              <span>Handcrafted websites · Cloudflare speed · 0% commission</span>
             </div>
           </div>
 
           {/* Col 2: Packages */}
           <div>
             <div className="text-xs font-bold uppercase tracking-wider text-white">
-              Digital Packages
+              Agency Packages
             </div>
             <ul className="mt-3 space-y-2 text-xs sm:text-sm">
               <li>
-                <Link href="/packages/starter-menu/" className="hover:text-emerald-400 transition-colors">
-                  Starter Menu (PKR 5,000)
+                <Link href="/packages/starter-agency-website/" className="hover:text-emerald-400 transition-colors">
+                  Starter Website (PKR 5K)
                 </Link>
               </li>
               <li>
-                <Link href="/packages/smart-live-menu/" className="hover:text-emerald-400 transition-colors text-emerald-400 font-medium">
-                  Smart Live Menu (PKR 10,000)
+                <Link href="/packages/pro-dynamic-website/" className="hover:text-emerald-400 transition-colors text-emerald-400 font-medium">
+                  Pro Dynamic Menu (PKR 10K)
                 </Link>
               </li>
               <li>
-                <Link href="/packages/full-brand-suite/" className="hover:text-emerald-400 transition-colors">
-                  Full Brand Suite (PKR 15,000)
+                <Link href="/packages/premium-business-suite/" className="hover:text-emerald-400 transition-colors">
+                  Premium Business Suite (PKR 15K)
                 </Link>
               </li>
               <li>
-                <Link href="/packages/hands-free-retainer/" className="hover:text-emerald-400 transition-colors">
-                  Hands-Free Retainer (PKR 3.5K/mo)
+                <Link href="/packages/managed-agency-retainer/" className="hover:text-emerald-400 transition-colors">
+                  Dedicated Retainer (PKR 3K/mo)
                 </Link>
               </li>
             </ul>
@@ -63,27 +63,32 @@ export default function Footer() {
           {/* Col 3: Navigation */}
           <div>
             <div className="text-xs font-bold uppercase tracking-wider text-white">
-              Quick Links
+              Navigation
             </div>
             <ul className="mt-3 space-y-2 text-xs sm:text-sm">
               <li>
-                <a href="#features" className="hover:text-emerald-400 transition-colors">
-                  Features &amp; Speed
+                <a href="#services" className="hover:text-emerald-400 transition-colors">
+                  Agency Services
                 </a>
               </li>
               <li>
-                <a href="#why-us" className="hover:text-emerald-400 transition-colors">
-                  0% Commission System
+                <a href="#packages" className="hover:text-emerald-400 transition-colors">
+                  Packages &amp; Pricing
                 </a>
               </li>
               <li>
-                <a href="#comparison" className="hover:text-emerald-400 transition-colors">
-                  Package Comparison
+                <a href="#how-we-work" className="hover:text-emerald-400 transition-colors">
+                  How We Work
+                </a>
+              </li>
+              <li>
+                <a href="#agency-faq" className="hover:text-emerald-400 transition-colors">
+                  Agency FAQ
                 </a>
               </li>
               <li>
                 <a href="#contact" className="hover:text-emerald-400 transition-colors">
-                  Contact &amp; FAQs
+                  Contact Developer
                 </a>
               </li>
             </ul>
@@ -122,15 +127,15 @@ export default function Footer() {
         {/* Bottom Bar */}
         <div className="mt-12 border-t border-brand-border pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
           <p>
-            &copy; {new Date().getFullYear()} {siteConfig.agencyName}. All rights reserved. Zero-commission digital restaurant infrastructure.
+            &copy; {new Date().getFullYear()} {siteConfig.agencyName}. Bespoke web development and design for restaurants and food brands.
           </p>
           <div className="flex items-center gap-4">
-            <span>Terms of Scope</span>
+            <span>Client Scope Agreement</span>
             <span>·</span>
             <span>Privacy Policy</span>
             <span>·</span>
             <span className="flex items-center gap-1 text-slate-400">
-              Made with <Heart className="h-3 w-3 fill-red-500 text-red-500" /> for Pakistani Eateries
+              Crafted with <Heart className="h-3 w-3 fill-red-500 text-red-500" /> for Restaurant Brands
             </span>
           </div>
         </div>

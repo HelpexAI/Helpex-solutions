@@ -6,39 +6,38 @@ import WhatsAppFloat from "@/components/WhatsAppFloat";
 import { siteConfig } from "@/data/siteConfig";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://helpeaisolutions.com"),
+  metadataBase: new URL("https://helpexsolutions.com"),
   title: {
-    default: `${siteConfig.agencyName} | Digital Restaurant Menus & Zero-Commission WhatsApp Ordering`,
+    default: `${siteConfig.agencyName} | Custom Restaurant Web Development Agency`,
     template: `%s | ${siteConfig.agencyName}`,
   },
   description:
-    "Eliminate paper printing bills and stop paying 25-30% aggregator commissions. HelpeAI Solutions builds mobile-first digital menus, instant table QR codes, and WhatsApp checkout systems for restaurants in Pakistan and worldwide.",
+    "Helpex Solutions personally designs, builds, and launches bespoke digital menu websites with instant WhatsApp checkout and table QR codes for restaurants and cafes. 100% custom developed, zero food aggregator commissions.",
   keywords: [
-    "digital restaurant menu",
-    "whatsapp ordering system",
-    "zero commission food ordering",
-    "QR code table menu",
-    "restaurant menu card Pakistan",
-    "restaurant online ordering",
-    "cloudflare kv live menu",
-    "HelpeAI Solutions",
+    "restaurant web development agency",
+    "custom restaurant website",
+    "whatsapp ordering website developer",
+    "digital restaurant menu design",
+    "QR code table menu Pakistan",
+    "bespoke restaurant web design",
+    "Helpex Solutions",
   ],
   authors: [{ name: siteConfig.agencyName }],
   creator: siteConfig.agencyName,
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: "https://helpeaisolutions.com",
-    title: `${siteConfig.agencyName} | Zero-Commission Digital Restaurant Menus`,
+    url: "https://helpexsolutions.com",
+    title: `${siteConfig.agencyName} | Custom Restaurant Web Development Agency`,
     description:
-      "Turn your dine-in tables into direct WhatsApp revenue. Fast mobile menus loaded in < 200ms with instant WhatsApp checkout.",
+      "We design & build custom websites for restaurants and cafes with table QR codes and direct WhatsApp ordering.",
     siteName: siteConfig.agencyName,
   },
   twitter: {
     card: "summary_large_image",
-    title: `${siteConfig.agencyName} | Digital Restaurant Menus`,
+    title: `${siteConfig.agencyName} | Custom Restaurant Web Development Agency`,
     description:
-      "Turn your dine-in tables into direct WhatsApp revenue. Fast mobile menus loaded in < 200ms with instant WhatsApp checkout.",
+      "We design & build custom websites for restaurants and cafes with table QR codes and direct WhatsApp ordering.",
   },
   robots: {
     index: true,
@@ -67,7 +66,7 @@ export default function RootLayout({
     offers: {
       "@type": "AggregateOffer",
       priceCurrency: "PKR",
-      lowPrice: "3500",
+      lowPrice: "3000",
       highPrice: "15000",
       offerCount: "4",
     },

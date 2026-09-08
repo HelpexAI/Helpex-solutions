@@ -1,9 +1,9 @@
 export const siteConfig = {
-  agencyName: "HelpeAI Solutions",
-  tagline: "High-Speed Digital Restaurant Menus & Zero-Commission Ordering",
+  agencyName: "Helpex Solutions",
+  tagline: "Custom Web Design & Development Agency for Restaurants & Cafes",
   phoneDisplay: "+92 300 0000000",
   whatsappNumber: "923000000000", // International format, no '+' or spaces
-  supportEmail: "contact@helpeaisolutions.com",
-  officeLocation: "Islamabad / Rawalpindi, Pakistan (Serving Globally)",
-  agencyPitch: "We help restaurants eliminate expensive paper printing and stop paying 25-30% aggregator commissions by building mobile-first digital menus with direct WhatsApp ordering.",
+  supportEmail: "contact@helpexsolutions.com",
+  officeLocation: "Islamabad / Rawalpindi, Pakistan (Serving Worldwide)",
+  agencyPitch: "We manually design and develop custom, high-speed ordering websites with table QR codes and direct WhatsApp checkout. You hire us, give us your menu and photos, and we deliver your finished, ready-to-use website.",
 };

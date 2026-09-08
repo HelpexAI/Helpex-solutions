@@ -10,7 +10,7 @@ interface PackageCardProps {
 
 export default function PackageCard({ pkg }: PackageCardProps) {
   const whatsappUrl = getWhatsAppUrl(
-    `Hi ${siteConfig.agencyName}! I want to book the ${pkg.name} (${pkg.priceCurrency} ${pkg.priceAmount.toLocaleString()}) for my restaurant.`
+    `Hi ${siteConfig.agencyName}! I would like to hire your agency for the ${pkg.name} (${pkg.priceCurrency} ${pkg.priceAmount.toLocaleString()}).`
   );
 
   return (
@@ -71,14 +71,14 @@ export default function PackageCard({ pkg }: PackageCardProps) {
 
         {/* Target Audience */}
         <div className="mt-5 text-xs text-slate-300">
-          <span className="font-semibold text-slate-400">Target Fit: </span>
+          <span className="font-semibold text-slate-400">Best Fit: </span>
           <span>{pkg.targetAudience}</span>
         </div>
 
         {/* Features Summary */}
         <div className="mt-6 border-t border-brand-border/80 pt-5">
           <h4 className="text-xs font-bold uppercase tracking-wider text-slate-400">
-            Key Package Features:
+            Agency Deliverables:
           </h4>
           <ul className="mt-3 space-y-2.5">
             {pkg.featuresSummary.map((feature, idx) => (
@@ -95,7 +95,7 @@ export default function PackageCard({ pkg }: PackageCardProps) {
 
       {/* Action CTAs */}
       <div className="mt-8 flex flex-col gap-2.5 border-t border-brand-border/80 pt-5">
-        {/* Book on WhatsApp CTA */}
+        {/* Hire Us on WhatsApp CTA */}
         <a
           href={whatsappUrl}
           target="_blank"
@@ -107,7 +107,7 @@ export default function PackageCard({ pkg }: PackageCardProps) {
           }`}
         >
           <MessageCircle className="h-4 w-4 fill-current" />
-          <span>Book on WhatsApp</span>
+          <span>{pkg.ctaText}</span>
         </a>
 
         {/* View Details Link */}
@@ -115,7 +115,7 @@ export default function PackageCard({ pkg }: PackageCardProps) {
           href={`/packages/${pkg.slug}/`}
           className="flex w-full items-center justify-center gap-1.5 rounded-xl border border-slate-800 bg-transparent py-2.5 px-4 text-center text-xs sm:text-sm font-medium text-slate-300 hover:border-slate-700 hover:bg-brand-surface hover:text-white transition-colors"
         >
-          <span>View Package Details &amp; Terms</span>
+          <span>View Scope &amp; Specifications</span>
           <ArrowRight className="h-3.5 w-3.5 text-slate-400" />
         </Link>
       </div>

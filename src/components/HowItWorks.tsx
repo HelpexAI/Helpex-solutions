@@ -1,46 +1,47 @@
-import { QrCode, ShoppingCart, MessageSquareShare, ArrowRight, ShieldCheck, TrendingUp, DollarSign } from "lucide-react";
+import { FileText, Code2, Rocket, ShieldCheck } from "lucide-react";
+import { siteConfig } from "@/data/siteConfig";
 
 export default function HowItWorks() {
   const steps = [
     {
       stepNumber: "01",
-      icon: QrCode,
-      title: "Scan & Browse Instantly",
+      icon: FileText,
+      title: "You Share Your Menu & Brand",
       description:
-        "Customer points their mobile phone camera at your branded table QR code. The menu loads in under 200ms without downloading any mobile app or registering.",
-      benefit: "No app download · 100% device compatible",
+        "Send us your menu (PDF or photos), logo, pricing, and restaurant details over WhatsApp. Our team reviews your dishes and organizes your item categories.",
+      benefit: "Zero technical work required from you",
     },
     {
       stepNumber: "02",
-      icon: ShoppingCart,
-      title: "Cart & Customization",
+      icon: Code2,
+      title: "We Design & Code Your Website",
       description:
-        "Customers browse high-definition food photos, select spice levels or beverage add-ons, and enter their table number or takeaway address.",
-      benefit: "Accurate item customization · Reduced ordering errors",
+        "Our developers build your custom mobile menu, configure the WhatsApp checkout logic, generate your high-res table QR codes, and set up your private admin panel.",
+      benefit: "Bespoke development tailored to your brand",
     },
     {
       stepNumber: "03",
-      icon: MessageSquareShare,
-      title: "Direct WhatsApp Order",
+      icon: Rocket,
+      title: "Review, Launch & Handover",
       description:
-        "Tapping 'Place Order' automatically opens WhatsApp with an itemized, pre-calculated order bill sent directly to your restaurant phone or counter cashier.",
-      benefit: "0% aggregator cuts · Instant cash-on-delivery ready",
+        "We review the finished site together, perform any adjustments during your included revision round, and deliver your live website and print-ready QR code assets.",
+      benefit: "Full client handover · 100% finished & ready",
     },
   ];
 
   return (
-    <section id="why-us" className="py-16 sm:py-24">
+    <section id="how-we-work" className="py-16 sm:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="text-center">
           <div className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3.5 py-1 text-xs font-semibold text-emerald-400">
-            <span>Seamless 3-Step Ordering Architecture</span>
+            <span>Bespoke Agency Workflow</span>
           </div>
           <h2 className="mt-3 text-2xl font-bold tracking-tight text-white sm:text-4xl md:text-5xl">
-            How HelpeAI Powers Your Restaurant
+            Our 3-Step Development Process
           </h2>
           <p className="mx-auto mt-4 max-w-2xl text-sm text-slate-300 sm:text-base md:text-lg">
-            A frictionless mobile ordering workflow engineered to increase table turnover, boost average order values, and eliminate aggregator commissions.
+            You don&apos;t need to learn complicated software or manage servers. You hire our agency, send us your menu, and we deliver your finished website.
           </p>
         </div>
 
@@ -81,30 +82,30 @@ export default function HowItWorks() {
           })}
         </div>
 
-        {/* Value Comparison Banner */}
+        {/* Agency Value Comparison Banner */}
         <div className="mt-12 rounded-2xl border border-emerald-500/30 bg-gradient-to-br from-brand-surface via-brand-surface to-brand-elevated p-6 sm:p-8 lg:p-10">
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-center">
             <div className="lg:col-span-7">
               <span className="inline-block rounded-md bg-emerald-500/10 px-2.5 py-1 text-xs font-bold text-emerald-400">
-                Stop Aggregator Margin Drain
+                Why Hire Our Agency?
               </span>
               <h3 className="mt-2 text-xl font-extrabold text-white sm:text-2xl md:text-3xl">
-                Tired of losing PKR 250 to 300 on every PKR 1,000 order?
+                Tired of giving 25% to 30% of your earnings to food delivery aggregators?
               </h3>
               <p className="mt-2 text-sm text-slate-300 sm:text-base">
-                Food delivery aggregators charge up to 30% on your hard-earned sales. With a direct HelpeAI WhatsApp menu, customers order directly from your kitchen. You own the customer relationship, retain 100% of the ticket price, and build genuine brand loyalty.
+                Third-party delivery apps eat up your profit margins on every order. When {siteConfig.agencyName} develops your direct ordering website, your customers order straight to your kitchen. You own the customer relationship, retain 100% of your ticket price, and pay zero recurring platform commissions.
               </p>
             </div>
             <div className="grid grid-cols-2 gap-4 lg:col-span-5">
               <div className="rounded-xl border border-red-500/20 bg-red-950/20 p-4 text-center">
-                <div className="text-xs font-bold uppercase tracking-wider text-red-400">Aggregators</div>
+                <div className="text-xs font-bold uppercase tracking-wider text-red-400">Aggregator Apps</div>
                 <div className="mt-2 text-2xl font-black text-red-300 sm:text-3xl">-25% to -30%</div>
-                <div className="text-xs text-slate-400 mt-1">Per Order Commission</div>
+                <div className="text-xs text-slate-400 mt-1">Per Order Commission Cut</div>
               </div>
               <div className="rounded-xl border border-emerald-500/40 bg-emerald-950/20 p-4 text-center shadow-emerald-glow-sm">
-                <div className="text-xs font-bold uppercase tracking-wider text-emerald-400">HelpeAI Menus</div>
+                <div className="text-xs font-bold uppercase tracking-wider text-emerald-400">Your Own Website</div>
                 <div className="mt-2 text-2xl font-black text-emerald-400 sm:text-3xl">0% Cut</div>
-                <div className="text-xs text-emerald-300/80 mt-1">100% Kept by Restaurant</div>
+                <div className="text-xs text-emerald-300/80 mt-1">100% Retained by You</div>
               </div>
             </div>
           </div>

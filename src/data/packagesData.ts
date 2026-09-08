@@ -6,7 +6,7 @@ export interface PackageDetail {
   tagline: string;
   priceAmount: number;
   priceCurrency: string;
-  billingFrequency: string; // "One-Time" or "Per Month"
+  billingFrequency: string;
   domainNote?: string;
   targetAudience: string;
   idealFor: string[];
@@ -21,250 +21,249 @@ export interface PackageDetail {
 
 export const packagesData: PackageDetail[] = [
   {
-    slug: "starter-menu",
-    name: "Starter Digital Menu",
-    tagline: "Essential QR menu with instant WhatsApp cart ordering for small eateries.",
+    slug: "starter-agency-website",
+    name: "Starter Restaurant Website",
+    tagline: "Custom-built digital menu website with automated WhatsApp checkout for small food spots.",
     priceAmount: 5000,
     priceCurrency: "PKR",
-    billingFrequency: "One-Time",
-    targetAudience: "Food stalls, street food spots, takeaway kiosks, and budget cafes.",
+    billingFrequency: "One-Time Development Fee",
+    targetAudience: "Takeaway kiosks, roadside cafes, fast-food stalls, and small diners.",
     idealFor: [
-      "Replacing grease-stained paper menus with an instant QR scan",
-      "Receiving clean, pre-calculated orders directly in WhatsApp",
-      "Restaurants that rarely change their menu items or prices"
+      "Restaurants looking to launch their first professional web presence on a budget",
+      "Receiving structured, pre-formatted food orders directly on WhatsApp",
+      "Restaurants with a fixed menu that rarely changes prices or dishes"
     ],
     featuresSummary: [
-      "Mobile-First Digital Menu Page",
-      "Integrated WhatsApp Cart & Order Formatter",
-      "Print-Ready QR Code PDF for Tables & Counter",
-      "High-Speed Netlify Cloud Hosting (1 Year Included)",
-      "Google Maps Public URL Link Integration",
-      "1 Structured Content Revision Round"
+      "Full Custom Website (Menu Page + Contact Page)",
+      "Add to Cart with Formatted WhatsApp Order Checkout",
+      "Custom Printable Table QR Code Design",
+      "1 Revision Round Included",
+      "1 Year of High-Speed Cloud Hosting Setup (Free)",
+      "Public Live URL Ready for Google Maps & Social Bio",
+      "No Domain Attachment (Runs on our secure live URL)"
     ],
     whatsIncluded: [
       {
-        title: "Full Responsive Menu & Contact Page",
-        desc: "Optimized for mobile browsers. Displays food categories, photos, item descriptions, and restaurant hours."
+        title: "Bespoke Web Development",
+        desc: "We manually code your website with a dedicated Menu Page, dish categories, pricing, business contact info, and opening hours."
       },
       {
-        title: "Automated WhatsApp Checkout Formatter",
-        desc: "When customers tap 'Place Order', it formats their full cart, quantities, delivery address/table number, and total bill, opening WhatsApp with the message ready to send."
+        title: "WhatsApp Order Cart System",
+        desc: "We build an add-to-cart ordering flow. When the customer checks out, your restaurant's WhatsApp opens automatically with their complete order details, quantities, delivery address, and total bill."
       },
       {
-        title: "Custom Branded Table QR Code",
-        desc: "High-resolution vector PDF QR code file styled with your restaurant's logo, ready for printing table tents or counter stickers."
+        title: "Table QR Code Asset",
+        desc: "We generate and design a high-resolution, print-ready QR code PDF for your tables and checkout counter."
       },
       {
-        title: "Free Fast Hosting (1 Year)",
-        desc: "Deployed to high-speed global CDN networks with 99.9% guaranteed uptime."
+        title: "1 Full Revision Round",
+        desc: "Before final delivery, we revise typography, layout alignments, and menu items according to your feedback."
       },
       {
-        title: "Google Maps Ready Public URL",
-        desc: "A clean link (e.g., helpeai.menu/your-brand) ready to paste into your Google Business Profile menu button and Instagram bio."
+        title: "1 Year Hosting Setup Included",
+        desc: "We deploy and host your website on fast global cloud servers at no extra charge for your first year."
+      },
+      {
+        title: "Google Maps Ready Public Link",
+        desc: "We provide a clean, fast public link ready to connect to your Google Business Profile and Instagram page."
       }
     ],
     whatsNotIncluded: [
       {
-        title: "No Self-Service Admin Panel",
-        desc: "Menu data is hardcoded for maximum speed. Changes after launch require a manual update ticket (PKR 500 per menu overhaul)."
+        title: "No Live Admin Dashboard",
+        desc: "This is a static build. Menu items and prices are coded directly into the site. Changes after project handover require a small update fee."
       },
       {
-        title: "No Custom .com Domain Attachment",
-        desc: "Operates on a secure shared subdomain (e.g., yourname.helpeai.menu) to save you recurring annual domain registration fees."
-      },
-      {
-        title: "No Photography / Graphic Creation",
-        desc: "You supply dish photos and written pricing. We optimize and format them."
+        title: "No Custom Domain Connection",
+        desc: "Runs on a high-speed web link provided by us (saves you annual domain registration fees). Custom domain attachment is available in higher tiers."
       }
     ],
     priceBreakdown: [
-      { item: "Static Web Architecture & Layout", cost: "PKR 2,500" },
-      { item: "WhatsApp Cart Integration Logic", cost: "PKR 1,500" },
-      { item: "QR Vector Generation & Setup", cost: "PKR 1,000" },
-      { item: "Total One-Time Investment", cost: "PKR 5,000" }
+      { item: "Custom Website Layout & Menu Coding", cost: "PKR 2,500" },
+      { item: "WhatsApp Cart Integration & Formatter", cost: "PKR 1,500" },
+      { item: "QR Graphic & Cloud Hosting Setup", cost: "PKR 1,000" },
+      { item: "Total One-Time Fee", cost: "PKR 5,000" }
     ],
-    deliveryTimeline: "48 Hours from receipt of menu PDF/photos",
-    revisions: "1 Round before final sign-off",
-    ctaText: "Order Starter Package"
+    deliveryTimeline: "48 Hours after receiving your menu and logo",
+    revisions: "1 Revision Round",
+    ctaText: "Hire Us for Starter Package"
   },
   {
-    slug: "smart-live-menu",
-    name: "Smart Live Menu",
+    slug: "pro-dynamic-website",
+    name: "Pro Dynamic Menu & Admin Website",
     badge: "Most Popular",
     isPopular: true,
-    tagline: "Dynamic menu with a private phone-friendly Admin Panel to edit prices on the fly.",
+    tagline: "Custom website with an instant mobile Admin Panel so you can update prices from your phone.",
     priceAmount: 10000,
     priceCurrency: "PKR",
-    billingFrequency: "One-Time",
-    targetAudience: "Busy fast food joints, family restaurants, and dine-in cafes with fluctuating prices.",
+    billingFrequency: "One-Time Development Fee",
+    targetAudience: "Busy cafes, family restaurants, and dine-in brands with frequently updated prices.",
     idealFor: [
-      "Updating dish prices from your smartphone in 5 seconds",
-      "Marking items out-of-stock without calling a developer",
-      "Restaurants wanting a custom color theme matching their interior and logo"
+      "Owners who want complete freedom to edit prices and dishes anytime without hiring a developer",
+      "Matching the website's visual theme to the restaurant's brand aesthetic",
+      "Restaurants that want 2 full years of zero hosting headaches"
     ],
     featuresSummary: [
-      "Everything in Starter Menu",
-      "Live Admin Portal (Cloudflare KV Powered)",
-      "Instant Mobile Price & Dish Availability Toggles",
-      "Custom Brand Theme (Tailored to Restaurant Brand Colors)",
-      "2 Years Free Cloud Hosting & Technical Uptime Guarantee",
-      "Table QR Code Graphics Included"
+      "Full Custom Website (Menu Page + Contact Page)",
+      "Add to Cart with Formatted WhatsApp Order Checkout",
+      "Private Live Admin Panel (Instant Menu & Price Updates)",
+      "Custom Brand Theme & Color Scheme",
+      "Custom Printable Table QR Code Design",
+      "1 Revision Round Included",
+      "2 Years Free Cloud Hosting & Technical Bug Support",
+      "Public Live URL Ready for Google Maps & Social Bio",
+      "No Domain Attachment"
     ],
     whatsIncluded: [
       {
-        title: "Live Cloud-Synced Admin Dashboard",
-        desc: "A secure, password-protected admin portal accessible from any phone or PC. Add new items, update prices, or mark dishes as 'Sold Out' in real time."
+        title: "Full Custom Website + Dynamic Backend",
+        desc: "We build your complete restaurant website with custom theme styling matched to your brand colors and logo."
       },
       {
-        title: "Instant Edge Storage (Cloudflare KV)",
-        desc: "Menu edits reflect globally in under 200 milliseconds without requiring code rebuilds or redeployments."
+        title: "Private Phone-Friendly Admin Panel",
+        desc: "We build a secure admin panel just for you. Log in from your phone anytime to change prices, add dishes, or toggle items sold out in real time."
       },
       {
-        title: "Custom Brand Color Palette",
-        desc: "Styling tailored specifically to your restaurant's interior aesthetic, logo, and brand personality."
+        title: "WhatsApp Checkout Logic",
+        desc: "Customers select their food, tap order, and a clean itemized receipt with total pricing is sent straight to your business WhatsApp."
       },
       {
-        title: "WhatsApp Cart & Delivery Formatter",
-        desc: "Automated cart calculating total bills and sending structured WhatsApp orders to your business phone."
+        title: "Table QR Code Package",
+        desc: "Print-ready QR codes styled with your brand logo for your dining tables."
       },
       {
-        title: "2 Years Server Hosting & Bug Protection",
-        desc: "Includes zero-cost hosting and infrastructure maintenance ensuring your menu stays online 24/7."
+        title: "2 Years Cloud Hosting & Bug Maintenance",
+        desc: "We keep your site hosted and online 24/7 with active bug fixes for 2 full years at zero extra server cost."
       }
     ],
     whatsNotIncluded: [
       {
-        title: "Custom .com / .pk Domain Attachment",
-        desc: "Runs on a high-speed branded cloud link. Custom domain integration is reserved for the Full Brand Suite."
-      },
-      {
-        title: "Manual Content Entry After Sign-Off",
-        desc: "You have your own Admin Panel to make unlimited updates. If you want HelpeAI to manually type in updates for you, subscribe to our Managed Retainer."
+        title: "Custom Domain (.com) Attachment",
+        desc: "Runs on our fast public cloud link. If you want your own custom web address like yourrestaurant.com, choose the Premium Business Suite."
       }
     ],
     priceBreakdown: [
-      { item: "Mobile Frontend & Ordering Logic", cost: "PKR 4,000" },
-      { item: "Cloudflare Serverless Worker & KV Database", cost: "PKR 4,000" },
-      { item: "Secure Admin Portal Interface", cost: "PKR 2,000" },
-      { item: "Total One-Time Investment", cost: "PKR 10,000" }
+      { item: "Custom Frontend & Branded Theme Development", cost: "PKR 4,000" },
+      { item: "Live Cloud Admin Panel & Database Setup", cost: "PKR 4,000" },
+      { item: "2-Year Server Setup & QR Assets", cost: "PKR 2,000" },
+      { item: "Total One-Time Fee", cost: "PKR 10,000" }
     ],
     deliveryTimeline: "3 to 4 Business Days",
-    revisions: "2 Rounds included",
-    ctaText: "Get Smart Live Menu"
+    revisions: "1 Revision Round",
+    ctaText: "Hire Us for Pro Package"
   },
   {
-    slug: "full-brand-suite",
-    name: "Full Brand Suite",
-    tagline: "Complete custom restaurant website with custom domain connection and full website controls.",
+    slug: "premium-business-suite",
+    name: "Premium Business Suite",
+    tagline: "The full agency package: Custom website, your own custom .com domain, and a full website management admin portal.",
     priceAmount: 15000,
     priceCurrency: "PKR",
-    billingFrequency: "One-Time (+ Domain)",
-    domainNote: "Domain registration charges (~PKR 3,500/yr) paid directly to registrar",
-    targetAudience: "Established dining brands, multi-station kitchens, and high-end restaurants.",
+    billingFrequency: "One-Time Development Fee",
+    domainNote: "+ Official Domain Yearly Registration (paid directly or billed at cost)",
+    targetAudience: "Established dining brands, flagship eateries, and restaurants wanting an official .com presence.",
     idealFor: [
-      "Restaurants requiring an official .com or .pk custom web address",
-      "Full branding freedom: Banner announcements, about story, gallery, and chef specials",
-      "Maximum brand trust and prestige on Google Maps and social ads"
+      "Having an official domain name (e.g., www.yourrestaurant.com) connected directly to your site",
+      "Controlling menu, branch addresses, banners, and theme details from an advanced admin portal",
+      "Establishing top-tier credibility on Google Maps and digital marketing campaigns"
     ],
     featuresSummary: [
-      "Everything in Smart Live Menu",
-      "Custom Domain Attachment (yourrestaurant.com)",
-      "Cloudflare Enterprise-Grade SSL & DDoS Shield",
-      "Full Website Management Admin Portal",
-      "Promotional Banner Announcement Management",
-      "Multi-Branch / Multi-Number WhatsApp Routing Support"
+      "Full Custom Website (Menu, Contact, Story & Location)",
+      "Add to Cart with Formatted WhatsApp Order Checkout",
+      "Full Website Admin Panel (Edit Menu, Details, Theme & Address)",
+      "Custom Theme Styled to Your Restaurant Brand",
+      "Custom Domain Attachment (.com / .pk) & SSL Setup",
+      "Custom Printable Table QR Code Design",
+      "1 Revision Round Included",
+      "2 Years Free Cloud Hosting & Technical Bug Support",
+      "Public URL & Official Domain Linked to Google Maps"
     ],
     whatsIncluded: [
       {
-        title: "Full Custom Domain Integration",
-        desc: "We configure DNS records, Cloudflare SSL encryption, and high-speed edge caching on your custom domain (e.g., yourrestaurant.com)."
+        title: "Custom Domain Connection & SSL Configuration",
+        desc: "We configure DNS records, Cloudflare SSL encryption, and high-speed edge caching directly on your official domain name (e.g., yourrestaurant.com)."
       },
       {
-        title: "Extended Admin Portal Suite",
-        desc: "Control menu items, business hours, special banner announcements (e.g., '15% Off Ramadan Deals'), and contact phone numbers directly from your dashboard."
+        title: "Full Website Customization Admin Panel",
+        desc: "An expanded admin dashboard where you can edit menu items, prices, opening hours, business address, branch phone numbers, and theme details."
       },
       {
-        title: "Multi-Number Routing Option",
-        desc: "Route takeaway orders to your delivery phone while routing reservation questions to your manager's phone."
+        title: "WhatsApp Checkout System",
+        desc: "Formatted customer orders sent directly to your restaurant's WhatsApp phone number with zero commission cuts."
       },
       {
-        title: "2 Years Cloud Infrastructure & Security Shield",
-        desc: "Zero hosting fees with automated SSL certificate renewals and edge DDoS protection."
+        title: "Table QR Code PDF Assets",
+        desc: "High-resolution vector files ready for table printing."
+      },
+      {
+        title: "2 Years Cloud Hosting & Bug Maintenance",
+        desc: "We manage the server uptime and technical maintenance for 2 full years."
       }
     ],
     whatsNotIncluded: [
       {
-        title: "Annual Domain Registration Fee",
-        desc: "The actual domain cost (approx. PKR 3,500 – 4,500/year for .com or .com.pk) is purchased by or billed directly to the client."
-      },
-      {
-        title: "Payment Gateway Merchant Fees",
-        desc: "Orders are processed cash-on-delivery or direct bank transfer over WhatsApp. Third-party credit card gateway integration requires a separate custom quote."
+        title: "Yearly Domain Registration Cost",
+        desc: "The annual registrar fee for your domain (~PKR 3,500 – 4,500/year for .com or .pk) is paid directly by you or billed at exact registrar cost."
       }
     ],
     priceBreakdown: [
-      { item: "Full Web Platform & Branding Modules", cost: "PKR 6,000" },
-      { item: "Cloudflare KV & Dynamic CMS Infrastructure", cost: "PKR 5,000" },
-      { item: "Custom DNS, SSL & Domain Configuration", cost: "PKR 4,000" },
-      { item: "Total One-Time Investment", cost: "PKR 15,000" }
+      { item: "Custom Brand Development & Multi-Page Layout", cost: "PKR 6,000" },
+      { item: "Full Website CMS Admin Portal Setup", cost: "PKR 5,000" },
+      { item: "Domain DNS Setup, Cloudflare SSL & 2-Year Hosting", cost: "PKR 4,000" },
+      { item: "Total One-Time Fee", cost: "PKR 15,000" }
     ],
-    deliveryTimeline: "5 Business Days",
-    revisions: "2 Rounds included",
-    ctaText: "Order Full Brand Suite"
+    deliveryTimeline: "4 to 5 Business Days",
+    revisions: "1 Revision Round",
+    ctaText: "Hire Us for Premium Suite"
   },
   {
-    slug: "hands-free-retainer",
-    name: "Hands-Free Managed Partner",
-    tagline: "Ongoing monthly care. Send changes over WhatsApp and let us handle everything.",
-    priceAmount: 3500,
+    slug: "managed-agency-retainer",
+    name: "Dedicated Monthly Maintenance",
+    tagline: "Have our agency handle all your website and menu changes every month on WhatsApp.",
+    priceAmount: 3000,
     priceCurrency: "PKR",
     billingFrequency: "Per Month",
-    targetAudience: "Busy restaurant managers who refuse to deal with dashboards, technology, or admin screens.",
+    targetAudience: "Busy restaurant owners who don't want to touch any dashboard or admin screen.",
     idealFor: [
-      "Texting price changes or new deals on WhatsApp and having them live in hours",
-      "Frequent weekly menu additions, seasonal deals, and holiday graphics",
-      "Guaranteed priority uptime monitoring and instant tech support"
+      "Sending changes, deals, or new dishes via WhatsApp voice note and having our team update it",
+      "Seasonal deals, Eid specials, and weekly combo promotions",
+      "Active uptime monitoring and priority technical support"
     ],
     featuresSummary: [
-      "Unlimited Menu Item & Price Adjustments",
+      "Unlimited Menu Item & Price Edits Done by Our Team",
       "24-Hour WhatsApp Turnaround Guarantee",
-      "Monthly Promotional Deal & Banner Graphic Creation",
-      "Continuous Cloudflare Edge Optimization",
-      "Quarterly Menu Performance & Viewer Statistics Report",
-      "Cancel Anytime (No Long-Term Lock-in)"
+      "Monthly Promotional Deal & Banner Updates",
+      "Continuous Server & QR Link Uptime Checks",
+      "Direct Developer Access on WhatsApp",
+      "Cancel Anytime"
     ],
     whatsIncluded: [
       {
-        title: "Dedicated Direct WhatsApp Line",
-        desc: "Send voice notes, pictures, or scribbled notes of price changes. We update your digital menu within 24 hours."
+        title: "We Make the Changes for You",
+        desc: "Just WhatsApp our team a photo of your new menu or voice note. We update your live website within 24 hours."
       },
       {
-        title: "Promotional Banner Design",
-        desc: "1 to 2 custom digital banner designs each month to showcase your lunch deals, weekend specials, or holiday offerings."
+        title: "Promotional Banner Design & Updates",
+        desc: "We design and update promotional deal banners for your website to highlight discounts, weekend specials, or seasonal items."
       },
       {
-        title: "Active Performance Monitoring",
-        desc: "We check your links, QR codes, and WhatsApp routing weekly to ensure 100% operational uptime."
+        title: "Continuous Server Monitoring",
+        desc: "We routinely inspect your site speed, QR code scans, and WhatsApp ordering flow to ensure 100% uptime."
       }
     ],
     whatsNotIncluded: [
       {
-        title: "Initial Website Development Fee",
-        desc: "Requires an existing live menu built on the Starter, Smart, or Brand Suite tier."
-      },
-      {
-        title: "Social Media Ad Spend",
-        desc: "Covers website maintenance and banner updates; does not include ad management budgets for Meta/TikTok ads."
+        title: "Initial Website Development",
+        desc: "This is an ongoing service add-on for clients with an existing website developed by Helpex Solutions."
       }
     ],
     priceBreakdown: [
-      { item: "Monthly Content & Menu Data Updates", cost: "PKR 2,000" },
-      { item: "Promotional Banner Graphic Asset", cost: "PKR 1,000" },
-      { item: "24/7 Cloud Edge Uptime Monitoring", cost: "PKR 500" },
-      { item: "Monthly Retainer", cost: "PKR 3,500 / mo" }
+      { item: "Dedicated Developer Monthly Support", cost: "PKR 1,500" },
+      { item: "Menu & Graphic Updates", cost: "PKR 1,000" },
+      { item: "Active Server Monitoring", cost: "PKR 500" },
+      { item: "Total Monthly Retainer", cost: "PKR 3,000 / mo" }
     ],
-    deliveryTimeline: "Same-Day / 24-Hour Turnaround on all update requests",
-    revisions: "Unlimited ongoing minor revisions",
-    ctaText: "Subscribe to Monthly Support"
+    deliveryTimeline: "Within 24 hours of your WhatsApp request",
+    revisions: "Unlimited monthly updates",
+    ctaText: "Hire Us on Monthly Retainer"
   }
 ];

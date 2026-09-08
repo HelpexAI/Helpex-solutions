@@ -5,21 +5,21 @@ import Link from "next/link";
 import { siteConfig } from "@/data/siteConfig";
 import { getWhatsAppUrl } from "@/lib/utils";
 import ThemeToggle from "@/components/ThemeToggle";
-import { MessageCircle, Menu, X, ArrowRight, UtensilsCrossed } from "lucide-react";
+import { MessageCircle, Menu, X, ArrowRight, Code2 } from "lucide-react";
 
 export default function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const navLinks = [
-    { label: "Features", href: "/#features" },
+    { label: "Services", href: "/#services" },
     { label: "Packages", href: "/#packages" },
-    { label: "Comparison", href: "/#comparison" },
-    { label: "Why Us", href: "/#why-us" },
+    { label: "How We Work", href: "/#how-we-work" },
+    { label: "Agency FAQ", href: "/#agency-faq" },
     { label: "Contact", href: "/#contact" },
   ];
 
   const whatsappDirectUrl = getWhatsAppUrl(
-    `Hi ${siteConfig.agencyName}! I am interested in building a digital menu for my restaurant.`
+    `Hi ${siteConfig.agencyName}! I need a custom website developed for my restaurant.`
   );
 
   return (
@@ -28,7 +28,7 @@ export default function Navbar() {
         {/* Brand Logo */}
         <Link href="/" className="group flex items-center gap-2.5 focus:outline-none">
           <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-elevated border border-emerald-500/30 text-emerald-500 shadow-sm transition-all group-hover:border-emerald-500/60">
-            <UtensilsCrossed className="h-5 w-5" />
+            <Code2 className="h-5 w-5" />
           </div>
           <div className="flex flex-col">
             <div className="flex items-center gap-2">
@@ -41,7 +41,7 @@ export default function Navbar() {
               </span>
             </div>
             <span className="hidden text-[10px] font-medium tracking-wider text-slate-400 uppercase sm:inline-block">
-              Zero-Commission Menus
+              Restaurant Web Development Agency
             </span>
           </div>
         </Link>
@@ -59,22 +59,22 @@ export default function Navbar() {
           ))}
         </nav>
 
-        {/* Header Actions: Theme Toggle, WhatsApp CTA, Mobile Hamburger */}
+        {/* Header Actions: Theme Toggle, Hire Our Agency CTA, Mobile Hamburger */}
         <div className="flex items-center gap-2 sm:gap-3">
           {/* Theme Toggle Button */}
           <ThemeToggle />
 
-          {/* WhatsApp Direct CTA */}
+          {/* Hire Our Agency Direct CTA */}
           <a
             href={whatsappDirectUrl}
             target="_blank"
             rel="noopener noreferrer"
-            aria-label="Order on WhatsApp"
+            aria-label="Hire Our Agency"
             className="btn-emerald-glow flex items-center gap-2 rounded-lg bg-emerald-500 px-3 py-2 text-xs font-semibold text-brand-dark sm:px-4 sm:py-2.5 sm:text-sm hover:bg-emerald-400 transition-colors shrink-0"
           >
             <MessageCircle className="h-4 w-4 fill-brand-dark" />
-            <span className="hidden xs:inline sm:inline">Order on WhatsApp</span>
-            <span className="xs:hidden sm:hidden">WhatsApp</span>
+            <span className="hidden xs:inline sm:inline">Hire Our Agency</span>
+            <span className="xs:hidden sm:hidden">Hire Us</span>
           </a>
 
           {/* Mobile Hamburger Button */}
@@ -114,7 +114,7 @@ export default function Navbar() {
                 className="flex w-full items-center justify-center gap-2 rounded-lg bg-emerald-500 py-3 text-center text-sm font-bold text-brand-dark shadow-emerald-glow"
               >
                 <MessageCircle className="h-4 w-4 fill-brand-dark" />
-                Chat with HelpeAI on WhatsApp
+                Chat with Our Developer on WhatsApp
               </a>
             </div>
           </div>

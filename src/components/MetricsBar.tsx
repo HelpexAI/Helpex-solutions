@@ -1,35 +1,35 @@
-import { Percent, Zap, Smartphone, Clock } from "lucide-react";
+import { Code2, Percent, Clock, Zap } from "lucide-react";
 
 export default function MetricsBar() {
   const metrics = [
     {
+      value: "100%",
+      label: "Custom Developed",
+      subtext: "Bespoke website tailored to your brand",
+      icon: Code2,
+    },
+    {
       value: "0%",
-      label: "Commission Fees",
-      subtext: "Keep 100% of your customer bills",
+      label: "Food Commission",
+      subtext: "Keep 100% of all customer bills",
       icon: Percent,
+    },
+    {
+      value: "48–72h",
+      label: "Rapid Delivery",
+      subtext: "From menu photos to live site in 2–3 days",
+      icon: Clock,
     },
     {
       value: "< 200ms",
       label: "Edge Load Speed",
-      subtext: "Cloudflare global edge network",
+      subtext: "High-speed cloud hosting included",
       icon: Zap,
-    },
-    {
-      value: "100%",
-      label: "Mobile Optimized",
-      subtext: "Flawless touch & cart experience",
-      icon: Smartphone,
-    },
-    {
-      value: "24–48h",
-      label: "Fast Turnaround",
-      subtext: "From paper menu to live QR in 2 days",
-      icon: Clock,
     },
   ];
 
   return (
-    <section id="features" className="border-y border-brand-border bg-brand-surface/40 py-8 sm:py-12">
+    <section id="services" className="border-y border-brand-border bg-brand-surface/40 py-8 sm:py-12">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-4">
           {metrics.map((metric, idx) => {

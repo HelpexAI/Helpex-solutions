@@ -6,7 +6,7 @@ import { MessageCircle } from "lucide-react";
 
 export default function WhatsAppFloat() {
   const whatsappUrl = getWhatsAppUrl(
-    `Hi ${siteConfig.agencyName}! I am browsing your packages and want to get a digital menu for my restaurant.`
+    `Hi ${siteConfig.agencyName}! I am interested in hiring your agency to build a website for my restaurant.`
   );
 
   return (
