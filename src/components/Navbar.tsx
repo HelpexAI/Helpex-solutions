@@ -1,0 +1,118 @@
+"use client";
+
+import { useState } from "react";
+import Link from "next/link";
+import { siteConfig } from "@/data/siteConfig";
+import { getWhatsAppUrl } from "@/lib/utils";
+import { MessageCircle, Menu, X, ArrowRight, UtensilsCrossed } from "lucide-react";
+
+export default function Navbar() {
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
+  const navLinks = [
+    { label: "Features", href: "/#features" },
+    { label: "Packages", href: "/#packages" },
+    { label: "Comparison", href: "/#comparison" },
+    { label: "Why Us", href: "/#why-us" },
+    { label: "Contact", href: "/#contact" },
+  ];
+
+  const whatsappDirectUrl = getWhatsAppUrl(
+    `Hi ${siteConfig.agencyName}! I am interested in building a digital menu for my restaurant.`
+  );
+
+  return (
+    <header className="sticky top-0 z-50 w-full border-b border-brand-border bg-brand-surface/85 backdrop-blur-xl transition-all">
+      <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6 lg:px-8">
+        {/* Brand Logo */}
+        <Link href="/" className="group flex items-center gap-2.5 focus:outline-none">
+          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-elevated border border-emerald-500/30 text-emerald-400 shadow-sm transition-all group-hover:border-emerald-500/60">
+            <UtensilsCrossed className="h-5 w-5" />
+          </div>
+          <div className="flex flex-col">
+            <div className="flex items-center gap-2">
+              <span className="text-lg font-extrabold tracking-tight text-white sm:text-xl">
+                {siteConfig.agencyName}
+              </span>
+              <span className="relative flex h-2.5 w-2.5">
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
+              </span>
+            </div>
+            <span className="hidden text-[10px] font-medium tracking-wider text-slate-400 uppercase sm:inline-block">
+              Zero-Commission Menus
+            </span>
+          </div>
+        </Link>
+
+        {/* Desktop Navigation Links */}
+        <nav className="hidden items-center gap-7 md:flex">
+          {navLinks.map((link) => (
+            <Link
+              key={link.label}
+              href={link.href}
+              className="text-sm font-medium text-slate-300 transition-colors hover:text-emerald-400"
+            >
+              {link.label}
+            </Link>
+          ))}
+        </nav>
+
+        {/* Action Button & Mobile Toggle */}
+        <div className="flex items-center gap-3">
+          <a
+            href={whatsappDirectUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Order on WhatsApp"
+            className="btn-emerald-glow flex items-center gap-2 rounded-lg bg-emerald-500 px-3.5 py-2 text-xs font-semibold text-brand-dark sm:px-4 sm:py-2.5 sm:text-sm hover:bg-emerald-400 transition-colors"
+          >
+            <MessageCircle className="h-4 w-4 fill-brand-dark" />
+            <span>Order on WhatsApp</span>
+          </a>
+
+          {/* Mobile Hamburger Button */}
+          <button
+            type="button"
+            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+            aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
+            className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-brand-border bg-brand-elevated text-slate-300 hover:text-white md:hidden"
+          >
+            {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+          </button>
+        </div>
+      </div>
+
+      {/* Mobile Menu Drawer */}
+      {mobileMenuOpen && (
+        <div className="border-b border-brand-border bg-brand-surface/98 px-4 pt-3 pb-6 md:hidden">
+          <div className="flex flex-col space-y-3">
+            {navLinks.map((link) => (
+              <Link
+                key={link.label}
+                href={link.href}
+                onClick={() => setMobileMenuOpen(false)}
+                className="flex items-center justify-between rounded-lg px-3 py-2.5 text-base font-medium text-slate-200 hover:bg-brand-elevated hover:text-emerald-400 transition-colors"
+              >
+                <span>{link.label}</span>
+                <ArrowRight className="h-4 w-4 text-slate-500" />
+              </Link>
+            ))}
+            <div className="pt-2">
+              <a
+                href={whatsappDirectUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => setMobileMenuOpen(false)}
+                className="flex w-full items-center justify-center gap-2 rounded-lg bg-emerald-500 py-3 text-center text-sm font-bold text-brand-dark shadow-emerald-glow"
+              >
+                <MessageCircle className="h-4 w-4 fill-brand-dark" />
+                Chat with HelpeAI on WhatsApp
+              </a>
+            </div>
+          </div>
+        </div>
+      )}
+    </header>
+  );
+}
