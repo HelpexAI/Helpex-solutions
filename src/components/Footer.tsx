@@ -31,12 +31,17 @@ export default function Footer() {
             </div>
           </div>
 
-          {/* Col 2: Packages */}
+          {/* Col 2: Restaurant Packages */}
           <div>
             <div className="text-xs font-bold uppercase tracking-wider text-white">
-              Agency Packages
+              Food &amp; Dining
             </div>
             <ul className="mt-3 space-y-2 text-xs sm:text-sm">
+              <li>
+                <Link href="/restaurants" className="hover:text-emerald-400 transition-colors font-medium text-slate-300">
+                  Restaurant Vertical Hub
+                </Link>
+              </li>
               <li>
                 <Link href="/packages/starter-agency-website/" className="hover:text-emerald-400 transition-colors">
                   Starter Website (PKR 5K)
@@ -49,42 +54,76 @@ export default function Footer() {
               </li>
               <li>
                 <Link href="/packages/premium-business-suite/" className="hover:text-emerald-400 transition-colors">
-                  Premium Business Suite (PKR 15K)
+                  Premium Business (PKR 15K)
                 </Link>
               </li>
               <li>
-                <Link href="/packages/managed-agency-retainer/" className="hover:text-emerald-400 transition-colors">
-                  Dedicated Retainer (PKR 3K/mo)
+                <Link href="/restaurants#demo" className="hover:text-emerald-400 transition-colors">
+                  Live Cheezious Demo
                 </Link>
               </li>
             </ul>
           </div>
 
-          {/* Col 3: Navigation */}
+          {/* Col 3: Clinic Packages */}
           <div>
             <div className="text-xs font-bold uppercase tracking-wider text-white">
-              Navigation
+              Medical &amp; Dental
             </div>
             <ul className="mt-3 space-y-2 text-xs sm:text-sm">
               <li>
-                <a href="#services" className="hover:text-emerald-400 transition-colors">
-                  Agency Services
-                </a>
+                <Link href="/clinics" className="hover:text-emerald-400 transition-colors font-medium text-slate-300">
+                  Clinic Vertical Hub
+                </Link>
               </li>
               <li>
-                <a href="#packages" className="hover:text-emerald-400 transition-colors">
-                  Packages &amp; Pricing
-                </a>
+                <Link href="/clinics/packages/starter-clinic/" className="hover:text-emerald-400 transition-colors">
+                  Starter Clinic (PKR 15K)
+                </Link>
               </li>
               <li>
-                <a href="#how-we-work" className="hover:text-emerald-400 transition-colors">
-                  How We Work
-                </a>
+                <Link href="/clinics/packages/smart-practice/" className="hover:text-emerald-400 transition-colors text-teal-400 font-medium">
+                  Smart Practice (PKR 30K)
+                </Link>
               </li>
               <li>
-                <a href="#agency-faq" className="hover:text-emerald-400 transition-colors">
-                  Agency FAQ
-                </a>
+                <Link href="/clinics/packages/flagship-center/" className="hover:text-emerald-400 transition-colors">
+                  Flagship Center (PKR 50K)
+                </Link>
+              </li>
+              <li>
+                <Link href="/clinics#clinic-packages" className="hover:text-emerald-400 transition-colors">
+                  Compare Triage Tiers
+                </Link>
+              </li>
+            </ul>
+          </div>
+
+          {/* Col 4: Navigation */}
+          <div>
+            <div className="text-xs font-bold uppercase tracking-wider text-white">
+              Agency Navigation
+            </div>
+            <ul className="mt-3 space-y-2 text-xs sm:text-sm">
+              <li>
+                <Link href="/" className="hover:text-emerald-400 transition-colors">
+                  Agency Main Hub
+                </Link>
+              </li>
+              <li>
+                <Link href="/restaurants" className="hover:text-emerald-400 transition-colors">
+                  Restaurants &amp; Cafes
+                </Link>
+              </li>
+              <li>
+                <Link href="/clinics" className="hover:text-emerald-400 transition-colors">
+                  Medical &amp; Dental Clinics
+                </Link>
+              </li>
+              <li>
+                <Link href="/restaurants#demo" className="hover:text-emerald-400 transition-colors">
+                  Live Interactive Demo
+                </Link>
               </li>
               <li>
                 <a href="#contact" className="hover:text-emerald-400 transition-colors">
@@ -94,7 +133,7 @@ export default function Footer() {
             </ul>
           </div>
 
-          {/* Col 4: Contact */}
+          {/* Col 5: Contact */}
           <div>
             <div className="text-xs font-bold uppercase tracking-wider text-white">
               Direct Contact
@@ -127,7 +166,7 @@ export default function Footer() {
         {/* Bottom Bar */}
         <div className="mt-12 border-t border-brand-border pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
           <p>
-            &copy; {new Date().getFullYear()} {siteConfig.agencyName}. Bespoke web development and design for restaurants and food brands.
+            &copy; {new Date().getFullYear()} {siteConfig.agencyName}. Bespoke web development and business automation.
           </p>
           <div className="flex items-center gap-4">
             <span>Client Scope Agreement</span>
@@ -135,7 +174,7 @@ export default function Footer() {
             <span>Privacy Policy</span>
             <span>·</span>
             <span className="flex items-center gap-1 text-slate-400">
-              Crafted with <Heart className="h-3 w-3 fill-red-500 text-red-500" /> for Restaurant Brands
+              Crafted with <Heart className="h-3 w-3 fill-red-500 text-red-500" /> for Local Enterprises
             </span>
           </div>
         </div>

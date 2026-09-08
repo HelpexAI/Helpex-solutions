@@ -11,16 +11,15 @@ export default function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const navLinks = [
-    { label: "Live Demo", href: "/#demo", isHighlight: true },
-    { label: "Services", href: "/#services" },
-    { label: "Packages", href: "/#packages" },
-    { label: "How We Work", href: "/#how-we-work" },
-    { label: "Agency FAQ", href: "/#agency-faq" },
+    { label: "Restaurants", href: "/restaurants" },
+    { label: "Clinics", href: "/clinics" },
+    { label: "Live Demo", href: "/restaurants#demo", isHighlight: true },
+    { label: "Agency Hub", href: "/" },
     { label: "Contact", href: "/#contact" },
   ];
 
   const whatsappDirectUrl = getWhatsAppUrl(
-    `Hi ${siteConfig.agencyName}! I need a custom website developed for my restaurant.`
+    `Hi ${siteConfig.agencyName}! I want to discuss a custom website and automation for my business.`
   );
 
   return (
@@ -42,7 +41,7 @@ export default function Navbar() {
               </span>
             </div>
             <span className="hidden text-[10px] font-medium tracking-wider text-slate-400 uppercase sm:inline-block">
-              Restaurant Web Development Agency
+              Digital Engineering &amp; Automation Agency
             </span>
           </div>
         </Link>
@@ -70,11 +69,11 @@ export default function Navbar() {
           ))}
         </nav>
 
-        {/* Header Actions: Live Showcase Badge, Theme Toggle, Hire Our Agency CTA, Mobile Hamburger */}
+        {/* Header Actions: Live Showcase Pill Badge, Theme Toggle, Hire Our Agency CTA, Mobile Hamburger */}
         <div className="flex items-center gap-2 sm:gap-3">
           {/* Live Showcase Pill Badge */}
           <a
-            href="/#demo"
+            href="/restaurants#demo"
             className="hidden xl:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-brand-elevated border border-emerald-500/30 text-xs font-semibold text-emerald-500 hover:border-emerald-500 transition-all shadow-sm shadow-emerald-500/10"
           >
             <span className="relative flex h-2 w-2">
