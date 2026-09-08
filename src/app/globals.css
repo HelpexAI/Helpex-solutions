@@ -71,7 +71,26 @@ html:not(.dark) .border-slate-700 {
 html:not(.dark) .bg-brand-dark\/60,
 html:not(.dark) .bg-brand-dark\/70,
 html:not(.dark) .bg-brand-dark\/90 {
-  background-color: rgba(241, 245, 249, 0.85);
+  background-color: rgba(241, 245, 249, 0.9);
+}
+
+html:not(.dark) input.bg-brand-dark {
+  background-color: #FFFFFF;
+  border-color: #CBD5E1;
+  color: #0F172A;
+}
+
+html:not(.dark) input.bg-brand-dark::placeholder {
+  color: #94A3B8;
+}
+
+html:not(.dark) .bg-brand-surface\/70,
+html:not(.dark) .bg-brand-surface\/80 {
+  background-color: rgba(255, 255, 255, 0.9);
+}
+
+html:not(.dark) .bg-brand-surface\/60 {
+  background-color: rgba(255, 255, 255, 0.75);
 }
 
 /* Ensure buttons with text-brand-dark keep crisp dark text on bright emerald */

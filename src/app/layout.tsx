@@ -73,18 +73,16 @@ export default function RootLayout({
   };
 
   return (
-    <html lang="en" className="dark scroll-smooth" suppressHydrationWarning>
+    <html lang="en" className="scroll-smooth" suppressHydrationWarning>
       <head>
         <script
           dangerouslySetInnerHTML={{
             __html: `
               try {
                 var t = localStorage.getItem('theme');
-                if (t === 'light') {
-                  document.documentElement.classList.remove('dark');
-                } else if (t === 'dark') {
+                if (t === 'dark') {
                   document.documentElement.classList.add('dark');
-                } else if (window.matchMedia('(prefers-color-scheme: light)').matches) {
+                } else {
                   document.documentElement.classList.remove('dark');
                 }
               } catch (e) {}
@@ -96,7 +94,7 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
-      <body className="min-h-screen bg-brand-dark text-slate-200 font-sans antialiased selection:bg-emerald-500 selection:text-brand-dark">
+      <body className="min-h-screen bg-brand-dark text-slate-800 dark:text-slate-200 font-sans antialiased selection:bg-emerald-500 selection:text-brand-dark">
         <Navbar />
         <main className="min-h-[calc(100vh-140px)]">{children}</main>
         <Footer />
