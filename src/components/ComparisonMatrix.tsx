@@ -6,7 +6,6 @@ interface FeatureRow {
   starter: string | boolean;
   pro: string | boolean;
   premium: string | boolean;
-  retainer: string | boolean;
 }
 
 export default function ComparisonMatrix() {
@@ -16,63 +15,54 @@ export default function ComparisonMatrix() {
       starter: true,
       pro: true,
       premium: true,
-      retainer: true,
     },
     {
       service: "WhatsApp Cart Ordering System",
       starter: true,
       pro: true,
       premium: true,
-      retainer: true,
     },
     {
       service: "Custom Table QR Code Design",
       starter: true,
       pro: true,
       premium: true,
-      retainer: true,
     },
     {
       service: "Live Admin Dashboard for Instant Updates",
       starter: false,
       pro: true,
       premium: true,
-      retainer: true,
     },
     {
       service: "Custom Brand Theme",
       starter: false,
       pro: true,
       premium: true,
-      retainer: true,
     },
     {
       service: "Custom Domain Attachment (.com / .pk)",
       starter: false,
       pro: false,
       premium: true,
-      retainer: "Add-on / Existing",
     },
     {
       service: "Free Hosting Duration",
       starter: "1 Year Setup Included",
       pro: "2 Years Setup Included",
       premium: "2 Years Setup Included",
-      retainer: "Continuous Active Care",
     },
     {
       service: "Delivery Timeframe",
       starter: "48 Hours",
       pro: "3–4 Business Days",
       premium: "4–5 Business Days",
-      retainer: "Within 24h of WhatsApp text",
     },
     {
       service: "Total Agency Fee",
       starter: "PKR 5,000",
       pro: "PKR 10,000",
       premium: "PKR 15,000",
-      retainer: "PKR 3,000 / mo",
     },
   ];
 
@@ -99,7 +89,7 @@ export default function ComparisonMatrix() {
 
   return (
     <section id="comparison" className="py-16 sm:py-24 border-t border-brand-border bg-brand-surface/30">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="text-center">
           <div className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3.5 py-1 text-xs font-semibold text-emerald-400">
@@ -109,7 +99,7 @@ export default function ComparisonMatrix() {
             Compare Our Agency Packages
           </h2>
           <p className="mx-auto mt-4 max-w-2xl text-sm text-slate-300 sm:text-base">
-            Detailed breakdown of what our developers build, configure, and maintain for your restaurant.
+            Detailed breakdown of what our developers build, configure, and deliver for your restaurant.
           </p>
           <p className="mt-2 text-xs text-slate-400 md:hidden">
             ← Swipe horizontally on mobile to view all packages →
@@ -118,10 +108,10 @@ export default function ComparisonMatrix() {
 
         {/* Matrix Container */}
         <div className="mt-10 overflow-x-auto rounded-2xl border border-brand-border bg-brand-surface shadow-2xl">
-          <table className="w-full min-w-[700px] border-collapse text-left text-sm">
+          <table className="w-full min-w-[580px] border-collapse text-left text-sm">
             <thead>
               <tr className="border-b border-brand-border bg-brand-dark/90">
-                <th className="p-4 sm:p-5 font-bold text-white w-1/4">
+                <th className="p-4 sm:p-5 font-bold text-white w-1/3">
                   Agency Services Included
                 </th>
                 <th className="p-4 sm:p-5 text-center font-bold text-slate-200">
@@ -139,10 +129,6 @@ export default function ComparisonMatrix() {
                 <th className="p-4 sm:p-5 text-center font-bold text-slate-200">
                   Premium Business
                   <div className="text-xs font-normal text-slate-400">PKR 15,000 (One-Time)</div>
-                </th>
-                <th className="p-4 sm:p-5 text-center font-bold text-slate-200">
-                  Monthly Retainer
-                  <div className="text-xs font-normal text-slate-400">PKR 3,000 / mo</div>
                 </th>
               </tr>
             </thead>
@@ -163,9 +149,6 @@ export default function ComparisonMatrix() {
                   </td>
                   <td className="p-4 sm:p-5 text-center">
                     {renderCellContent(row.premium)}
-                  </td>
-                  <td className="p-4 sm:p-5 text-center">
-                    {renderCellContent(row.retainer)}
                   </td>
                 </tr>
               ))}
@@ -194,14 +177,6 @@ export default function ComparisonMatrix() {
                 <td className="p-4 sm:p-5 text-center">
                   <Link
                     href="/packages/premium-business-suite/"
-                    className="text-xs font-bold text-emerald-400 hover:underline"
-                  >
-                    View Scope →
-                  </Link>
-                </td>
-                <td className="p-4 sm:p-5 text-center">
-                  <Link
-                    href="/packages/managed-agency-retainer/"
                     className="text-xs font-bold text-emerald-400 hover:underline"
                   >
                     View Scope →

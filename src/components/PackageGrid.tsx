@@ -19,8 +19,8 @@ export default function PackageGrid() {
           </p>
         </div>
 
-        {/* Packages Grid */}
-        <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4">
+        {/* Packages Grid: 2 per row on tablet and desktop */}
+        <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2 max-w-5xl mx-auto">
           {packagesData.map((pkg) => (
             <PackageCard key={pkg.slug} pkg={pkg} />
           ))}
