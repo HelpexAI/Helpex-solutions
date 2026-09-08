@@ -4,6 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { siteConfig } from "@/data/siteConfig";
 import { getWhatsAppUrl } from "@/lib/utils";
+import ThemeToggle from "@/components/ThemeToggle";
 import { MessageCircle, Menu, X, ArrowRight, UtensilsCrossed } from "lucide-react";
 
 export default function Navbar() {
@@ -26,7 +27,7 @@ export default function Navbar() {
       <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6 lg:px-8">
         {/* Brand Logo */}
         <Link href="/" className="group flex items-center gap-2.5 focus:outline-none">
-          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-elevated border border-emerald-500/30 text-emerald-400 shadow-sm transition-all group-hover:border-emerald-500/60">
+          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-elevated border border-emerald-500/30 text-emerald-500 shadow-sm transition-all group-hover:border-emerald-500/60">
             <UtensilsCrossed className="h-5 w-5" />
           </div>
           <div className="flex flex-col">
@@ -51,24 +52,29 @@ export default function Navbar() {
             <Link
               key={link.label}
               href={link.href}
-              className="text-sm font-medium text-slate-300 transition-colors hover:text-emerald-400"
+              className="text-sm font-medium text-slate-300 transition-colors hover:text-emerald-500"
             >
               {link.label}
             </Link>
           ))}
         </nav>
 
-        {/* Action Button & Mobile Toggle */}
-        <div className="flex items-center gap-3">
+        {/* Header Actions: Theme Toggle, WhatsApp CTA, Mobile Hamburger */}
+        <div className="flex items-center gap-2 sm:gap-3">
+          {/* Theme Toggle Button */}
+          <ThemeToggle />
+
+          {/* WhatsApp Direct CTA */}
           <a
             href={whatsappDirectUrl}
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Order on WhatsApp"
-            className="btn-emerald-glow flex items-center gap-2 rounded-lg bg-emerald-500 px-3.5 py-2 text-xs font-semibold text-brand-dark sm:px-4 sm:py-2.5 sm:text-sm hover:bg-emerald-400 transition-colors"
+            className="btn-emerald-glow flex items-center gap-2 rounded-lg bg-emerald-500 px-3 py-2 text-xs font-semibold text-brand-dark sm:px-4 sm:py-2.5 sm:text-sm hover:bg-emerald-400 transition-colors shrink-0"
           >
             <MessageCircle className="h-4 w-4 fill-brand-dark" />
-            <span>Order on WhatsApp</span>
+            <span className="hidden xs:inline sm:inline">Order on WhatsApp</span>
+            <span className="xs:hidden sm:hidden">WhatsApp</span>
           </a>
 
           {/* Mobile Hamburger Button */}
@@ -76,7 +82,7 @@ export default function Navbar() {
             type="button"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-brand-border bg-brand-elevated text-slate-300 hover:text-white md:hidden"
+            className="inline-flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-lg border border-brand-border bg-brand-elevated text-slate-300 hover:text-white md:hidden"
           >
             {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
@@ -85,20 +91,21 @@ export default function Navbar() {
 
       {/* Mobile Menu Drawer */}
       {mobileMenuOpen && (
-        <div className="border-b border-brand-border bg-brand-surface/98 px-4 pt-3 pb-6 md:hidden">
-          <div className="flex flex-col space-y-3">
+        <div className="border-b border-brand-border bg-brand-surface/98 px-4 pt-3 pb-6 md:hidden animate-in fade-in slide-in-from-top-2 duration-200">
+          <div className="flex flex-col space-y-2.5">
             {navLinks.map((link) => (
               <Link
                 key={link.label}
                 href={link.href}
                 onClick={() => setMobileMenuOpen(false)}
-                className="flex items-center justify-between rounded-lg px-3 py-2.5 text-base font-medium text-slate-200 hover:bg-brand-elevated hover:text-emerald-400 transition-colors"
+                className="flex items-center justify-between rounded-lg px-3 py-2.5 text-base font-medium text-slate-200 hover:bg-brand-elevated hover:text-emerald-500 transition-colors"
               >
                 <span>{link.label}</span>
                 <ArrowRight className="h-4 w-4 text-slate-500" />
               </Link>
             ))}
-            <div className="pt-2">
+
+            <div className="pt-3 border-t border-brand-border">
               <a
                 href={whatsappDirectUrl}
                 target="_blank"

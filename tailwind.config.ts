@@ -1,6 +1,7 @@
 import type { Config } from "tailwindcss";
 
 const config: Config = {
+  darkMode: "class",
   content: [
     "./src/pages/**/*.{js,ts,jsx,tsx,mdx}",
     "./src/components/**/*.{js,ts,jsx,tsx,mdx}",
@@ -10,10 +11,10 @@ const config: Config = {
     extend: {
       colors: {
         brand: {
-          dark: "#07080B",
-          surface: "#0F1117",
-          elevated: "#171923",
-          border: "#1E2230",
+          dark: "rgb(var(--brand-dark) / <alpha-value>)",
+          surface: "rgb(var(--brand-surface) / <alpha-value>)",
+          elevated: "rgb(var(--brand-elevated) / <alpha-value>)",
+          border: "rgb(var(--brand-border) / <alpha-value>)",
           emerald: "#10B981",
           emeraldDark: "#059669",
           emeraldLight: "#34D399",
