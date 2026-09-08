@@ -6,33 +6,23 @@ import { usePathname } from "next/navigation";
 import { siteConfig } from "@/data/siteConfig";
 import { getWhatsAppUrl } from "@/lib/utils";
 import ThemeToggle from "@/components/ThemeToggle";
-import { MessageCircle, Menu, X, ArrowRight, Code2, Sparkles, Activity } from "lucide-react";
+import { MessageCircle, Menu, X, ArrowRight, Code2, Sparkles } from "lucide-react";
 
 export default function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const pathname = usePathname();
   const isClinic = pathname?.startsWith("/clinics");
 
-  const navLinks = isClinic
-    ? [
-        { label: "Clinic Solutions", href: "/clinics" },
-        { label: "Doctor Triage Demo", href: "/clinics#clinic-demo", isHighlight: true },
-        { label: "Clinic Packages", href: "/clinics#clinic-packages" },
-        { label: "Restaurants", href: "/restaurants" },
-        { label: "Agency Hub", href: "/" },
-      ]
-    : [
-        { label: "Restaurants", href: "/restaurants" },
-        { label: "Clinics", href: "/clinics" },
-        { label: "Live Demo", href: "/restaurants#demo", isHighlight: true },
-        { label: "Agency Hub", href: "/" },
-        { label: "Contact", href: "/#contact" },
-      ];
+  const navLinks = [
+    { label: "Restaurants", href: "/restaurants" },
+    { label: "Clinics", href: "/clinics" },
+    { label: "Live Demo", href: "/restaurants#demo", isHighlight: true },
+    { label: "Agency Hub", href: "/" },
+    { label: "Contact", href: "/#contact" },
+  ];
 
   const whatsappDirectUrl = getWhatsAppUrl(
-    isClinic
-      ? `Hi ${siteConfig.agencyName}! I want to discuss a custom medical/dental clinic website and WhatsApp triage system.`
-      : `Hi ${siteConfig.agencyName}! I want to discuss a custom website and automation for my business.`
+    `Hi ${siteConfig.agencyName}! I want to discuss a custom website and automation for my business.`
   );
 
   return (
@@ -45,7 +35,7 @@ export default function Navbar() {
     >
       <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6 lg:px-8">
         {/* Brand Logo */}
-        <Link href={isClinic ? "/clinics" : "/"} className="group flex items-center gap-2.5 focus:outline-none">
+        <Link href="/" className="group flex items-center gap-2.5 focus:outline-none">
           <div
             className={`flex h-10 w-10 items-center justify-center rounded-xl border shadow-sm transition-all ${
               isClinic
@@ -53,7 +43,7 @@ export default function Navbar() {
                 : "bg-brand-elevated border-emerald-500/30 text-emerald-500 group-hover:border-emerald-500/60"
             }`}
           >
-            {isClinic ? <Activity className="h-5 w-5" /> : <Code2 className="h-5 w-5" />}
+            <Code2 className="h-5 w-5" />
           </div>
           <div className="flex flex-col">
             <div className="flex items-center gap-2">
@@ -82,7 +72,7 @@ export default function Navbar() {
                 isClinic ? "text-[#78716C] dark:text-[#A8A29E]" : "text-slate-400"
               }`}
             >
-              {isClinic ? "Healthcare Digital Engineering Agency" : "Digital Engineering & Automation Agency"}
+              Digital Engineering &amp; Automation Agency
             </span>
           </div>
         </Link>
@@ -122,11 +112,11 @@ export default function Navbar() {
           ))}
         </nav>
 
-        {/* Header Actions: Live Showcase Pill Badge, Theme Toggle, CTA, Mobile Hamburger */}
+        {/* Header Actions: Live Showcase Pill Badge, Theme Toggle, Hire Our Agency CTA, Mobile Hamburger */}
         <div className="flex items-center gap-2 sm:gap-3">
           {/* Live Showcase Pill Badge */}
           <a
-            href={isClinic ? "/clinics#clinic-demo" : "/restaurants#demo"}
+            href="/restaurants#demo"
             className={`hidden xl:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold transition-all shadow-sm ${
               isClinic
                 ? "bg-[#FEF3C7] dark:bg-amber-500/10 border border-amber-500/30 text-[#D97706] dark:text-[#F59E0B] hover:border-amber-500 shadow-amber-500/10"
@@ -145,18 +135,18 @@ export default function Navbar() {
                 }`}
               ></span>
             </span>
-            <span>{isClinic ? "Clinic Live Demo" : "Live Showcase"}</span>
+            <span>Live Showcase</span>
           </a>
 
           {/* Theme Toggle Button */}
           <ThemeToggle isClinic={isClinic} />
 
-          {/* Hire / Consult CTA */}
+          {/* Hire Our Agency Direct CTA */}
           <a
             href={whatsappDirectUrl}
             target="_blank"
             rel="noopener noreferrer"
-            aria-label={isClinic ? "Consult Clinic Team" : "Hire Our Agency"}
+            aria-label="Hire Our Agency"
             className={`flex items-center gap-2 rounded-lg px-3 py-2 text-xs font-semibold sm:px-4 sm:py-2.5 sm:text-sm transition-all shrink-0 ${
               isClinic
                 ? "bg-gradient-to-r from-[#D97706] to-[#EA580C] hover:from-[#EA580C] hover:to-[#F59E0B] text-white shadow-md shadow-orange-700/20 hover:shadow-lg hover:shadow-orange-700/30"
@@ -164,8 +154,8 @@ export default function Navbar() {
             }`}
           >
             <MessageCircle className={`h-4 w-4 ${isClinic ? "fill-white text-white" : "fill-brand-dark"}`} />
-            <span className="hidden xs:inline sm:inline">{isClinic ? "Consult Clinic Team" : "Hire Our Agency"}</span>
-            <span className="xs:hidden sm:hidden">{isClinic ? "Consult Us" : "Hire Us"}</span>
+            <span className="hidden xs:inline sm:inline">Hire Our Agency</span>
+            <span className="xs:hidden sm:hidden">Hire Us</span>
           </a>
 
           {/* Mobile Hamburger Button */}
@@ -203,7 +193,7 @@ export default function Navbar() {
                   isClinic
                     ? link.isHighlight
                       ? "bg-[#FEF3C7] dark:bg-amber-500/10 text-[#C2410C] dark:text-[#F59E0B] border border-amber-500/30"
-                      : "text-[#57534E] dark:text-[#A8A29E] hover:bg-white dark:hover:bg-[#1C1917] hover:text-[#D97706] dark:hover:text-[#F59E0B]"
+                      : "text-[#57534E] dark:text-[#A8A29E] hover:bg-stone-100 dark:hover:bg-[#1C1917] hover:text-[#D97706] dark:hover:text-[#F59E0B]"
                     : link.isHighlight
                     ? "bg-emerald-500/10 text-emerald-400 border border-emerald-500/30"
                     : "text-slate-200 hover:bg-brand-elevated hover:text-emerald-500"
@@ -234,7 +224,7 @@ export default function Navbar() {
                 }`}
               >
                 <MessageCircle className={`h-4 w-4 ${isClinic ? "fill-white text-white" : "fill-brand-dark"}`} />
-                {isClinic ? "Chat with Healthcare Engineer" : "Chat with Our Developer on WhatsApp"}
+                Chat with Our Developer on WhatsApp
               </a>
             </div>
           </div>
@@ -243,4 +233,5 @@ export default function Navbar() {
     </header>
   );
 }
+
 

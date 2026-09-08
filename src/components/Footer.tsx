@@ -4,16 +4,14 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { siteConfig } from "@/data/siteConfig";
 import { getWhatsAppUrl } from "@/lib/utils";
-import { Code2, Heart, MessageCircle, Zap, Activity } from "lucide-react";
+import { Code2, Heart, MessageCircle, Zap } from "lucide-react";
 
 export default function Footer() {
   const pathname = usePathname();
   const isClinic = pathname?.startsWith("/clinics");
 
   const whatsappUrl = getWhatsAppUrl(
-    isClinic
-      ? `Hi ${siteConfig.agencyName}! I have a clinical website inquiry from your footer.`
-      : `Hi ${siteConfig.agencyName}! I have a question from your website footer.`
+    `Hi ${siteConfig.agencyName}! I have a question from your website footer.`
   );
 
   return (
@@ -28,7 +26,7 @@ export default function Footer() {
         <div className="grid grid-cols-1 gap-8 md:grid-cols-4 lg:grid-cols-5">
           {/* Col 1: Brand Pitch */}
           <div className="md:col-span-2">
-            <Link href={isClinic ? "/clinics" : "/"} className="inline-flex items-center gap-2">
+            <Link href="/" className="inline-flex items-center gap-2">
               <div
                 className={`flex h-9 w-9 items-center justify-center rounded-xl border shadow-sm transition-all ${
                   isClinic
@@ -36,7 +34,7 @@ export default function Footer() {
                     : "bg-brand-elevated border-emerald-500/30 text-emerald-500"
                 }`}
               >
-                {isClinic ? <Activity className="h-5 w-5" /> : <Code2 className="h-5 w-5" />}
+                <Code2 className="h-5 w-5" />
               </div>
               <span
                 className={`text-lg font-black tracking-tight ${
@@ -51,9 +49,7 @@ export default function Footer() {
                 isClinic ? "text-[#57534E] dark:text-[#A8A29E]" : "text-slate-400"
               }`}
             >
-              {isClinic
-                ? "High-performance digital engineering for healthcare practices. Patient WhatsApp pre-triage, instant doctor availability toggles, and zero recurring SaaS fees."
-                : siteConfig.agencyPitch}
+              {siteConfig.agencyPitch}
             </p>
             <div
               className={`mt-4 inline-flex items-center gap-2 rounded-full border px-3 py-1 text-[11px] font-semibold ${
@@ -63,15 +59,78 @@ export default function Footer() {
               }`}
             >
               <Zap className="h-3 w-3" />
-              <span>
-                {isClinic
-                  ? "Handcrafted clinical websites · Cloudflare speed · 0% SaaS fees"
-                  : "Handcrafted websites · Cloudflare speed · 0% commission"}
-              </span>
+              <span>Handcrafted websites · Cloudflare speed · 0% commission</span>
             </div>
           </div>
 
-          {/* Col 2: Clinic Packages */}
+          {/* Col 2: Restaurant Packages */}
+          <div>
+            <div
+              className={`text-xs font-bold uppercase tracking-wider ${
+                isClinic ? "text-[#1C1917] dark:text-[#F5F5F4]" : "text-white"
+              }`}
+            >
+              Food &amp; Dining
+            </div>
+            <ul className="mt-3 space-y-2 text-xs sm:text-sm">
+              <li>
+                <Link
+                  href="/restaurants"
+                  className={`transition-colors font-medium ${
+                    isClinic
+                      ? "text-[#57534E] dark:text-[#A8A29E] hover:text-[#D97706] dark:hover:text-[#F59E0B]"
+                      : "text-slate-300 hover:text-emerald-400"
+                  }`}
+                >
+                  Restaurant Vertical Hub
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/packages/starter-agency-website/"
+                  className={`transition-colors ${
+                    isClinic ? "hover:text-[#D97706] dark:hover:text-[#F59E0B]" : "hover:text-emerald-400"
+                  }`}
+                >
+                  Starter Website (PKR 5K)
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/packages/pro-dynamic-website/"
+                  className={`transition-colors font-medium ${
+                    isClinic
+                      ? "text-[#D97706] dark:text-[#F59E0B] hover:text-[#EA580C]"
+                      : "text-emerald-400 hover:text-emerald-300"
+                  }`}
+                >
+                  Pro Dynamic Menu (PKR 10K)
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/packages/premium-business-suite/"
+                  className={`transition-colors ${
+                    isClinic ? "hover:text-[#D97706] dark:hover:text-[#F59E0B]" : "hover:text-emerald-400"
+                  }`}
+                >
+                  Premium Business (PKR 15K)
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/restaurants#demo"
+                  className={`transition-colors ${
+                    isClinic ? "hover:text-[#D97706] dark:hover:text-[#F59E0B]" : "hover:text-emerald-400"
+                  }`}
+                >
+                  Live Cheezious Demo
+                </Link>
+              </li>
+            </ul>
+          </div>
+
+          {/* Col 3: Clinic Packages */}
           <div>
             <div
               className={`text-xs font-bold uppercase tracking-wider ${
@@ -86,7 +145,7 @@ export default function Footer() {
                   href="/clinics"
                   className={`transition-colors font-medium ${
                     isClinic
-                      ? "text-[#1C1917] dark:text-[#F5F5F4] hover:text-[#D97706] dark:hover:text-[#F59E0B]"
+                      ? "text-[#57534E] dark:text-[#A8A29E] hover:text-[#D97706] dark:hover:text-[#F59E0B]"
                       : "text-slate-300 hover:text-emerald-400"
                   }`}
                 >
@@ -127,85 +186,18 @@ export default function Footer() {
               </li>
               <li>
                 <Link
-                  href="/clinics#clinic-demo"
+                  href="/clinics#clinic-packages"
                   className={`transition-colors ${
                     isClinic ? "hover:text-[#D97706] dark:hover:text-[#F59E0B]" : "hover:text-emerald-400"
                   }`}
                 >
-                  Live Doctor Triage Demo
+                  Compare Triage Tiers
                 </Link>
               </li>
             </ul>
           </div>
 
-          {/* Col 3: Restaurant Packages */}
-          <div>
-            <div
-              className={`text-xs font-bold uppercase tracking-wider ${
-                isClinic ? "text-[#1C1917] dark:text-[#F5F5F4]" : "text-white"
-              }`}
-            >
-              Food &amp; Dining
-            </div>
-            <ul className="mt-3 space-y-2 text-xs sm:text-sm">
-              <li>
-                <Link
-                  href="/restaurants"
-                  className={`transition-colors font-medium ${
-                    isClinic
-                      ? "text-[#57534E] dark:text-[#A8A29E] hover:text-[#D97706] dark:hover:text-[#F59E0B]"
-                      : "text-slate-300 hover:text-emerald-400"
-                  }`}
-                >
-                  Restaurant Vertical Hub
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/packages/starter-agency-website/"
-                  className={`transition-colors ${
-                    isClinic ? "hover:text-[#D97706] dark:hover:text-[#F59E0B]" : "hover:text-emerald-400"
-                  }`}
-                >
-                  Starter Website (PKR 5K)
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/packages/pro-dynamic-website/"
-                  className={`transition-colors ${
-                    isClinic
-                      ? "hover:text-[#D97706] dark:hover:text-[#F59E0B]"
-                      : "text-emerald-400 hover:text-emerald-300 font-medium"
-                  }`}
-                >
-                  Pro Dynamic Menu (PKR 10K)
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/packages/premium-business-suite/"
-                  className={`transition-colors ${
-                    isClinic ? "hover:text-[#D97706] dark:hover:text-[#F59E0B]" : "hover:text-emerald-400"
-                  }`}
-                >
-                  Premium Business (PKR 15K)
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/restaurants#demo"
-                  className={`transition-colors ${
-                    isClinic ? "hover:text-[#D97706] dark:hover:text-[#F59E0B]" : "hover:text-emerald-400"
-                  }`}
-                >
-                  Live Cheezious Demo
-                </Link>
-              </li>
-            </ul>
-          </div>
-
-          {/* Col 4: Agency Navigation */}
+          {/* Col 4: Navigation */}
           <div>
             <div
               className={`text-xs font-bold uppercase tracking-wider ${
@@ -227,16 +219,6 @@ export default function Footer() {
               </li>
               <li>
                 <Link
-                  href="/clinics"
-                  className={`transition-colors ${
-                    isClinic ? "text-[#D97706] dark:text-[#F59E0B] font-medium" : "hover:text-emerald-400"
-                  }`}
-                >
-                  Medical &amp; Dental Clinics
-                </Link>
-              </li>
-              <li>
-                <Link
                   href="/restaurants"
                   className={`transition-colors ${
                     isClinic ? "hover:text-[#D97706] dark:hover:text-[#F59E0B]" : "hover:text-emerald-400"
@@ -246,27 +228,33 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
-                <a
-                  href="https://sample-clinic.helpexai.com"
-                  target="_blank"
-                  rel="noopener noreferrer"
+                <Link
+                  href="/clinics"
                   className={`transition-colors ${
                     isClinic ? "hover:text-[#D97706] dark:hover:text-[#F59E0B]" : "hover:text-emerald-400"
                   }`}
                 >
-                  Al-Shifa Complex Demo ↗
-                </a>
+                  Medical &amp; Dental Clinics
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/restaurants#demo"
+                  className={`transition-colors ${
+                    isClinic ? "hover:text-[#D97706] dark:hover:text-[#F59E0B]" : "hover:text-emerald-400"
+                  }`}
+                >
+                  Live Interactive Demo
+                </Link>
               </li>
               <li>
                 <a
-                  href="https://sample-clinic.helpexai.com/admin"
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  href="#contact"
                   className={`transition-colors ${
                     isClinic ? "hover:text-[#D97706] dark:hover:text-[#F59E0B]" : "hover:text-emerald-400"
                   }`}
                 >
-                  Staff Reception Portal ↗
+                  Contact Developer
                 </a>
               </li>
             </ul>
@@ -339,7 +327,7 @@ export default function Footer() {
                   isClinic ? "fill-[#EA580C] text-[#EA580C]" : "fill-red-500 text-red-500"
                 }`}
               />{" "}
-              {isClinic ? "for Healthcare Practices" : "for Local Enterprises"}
+              for Local Enterprises
             </span>
           </div>
         </div>
@@ -347,4 +335,5 @@ export default function Footer() {
     </footer>
   );
 }
+
 
