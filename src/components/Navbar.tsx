@@ -5,12 +5,13 @@ import Link from "next/link";
 import { siteConfig } from "@/data/siteConfig";
 import { getWhatsAppUrl } from "@/lib/utils";
 import ThemeToggle from "@/components/ThemeToggle";
-import { MessageCircle, Menu, X, ArrowRight, Code2 } from "lucide-react";
+import { MessageCircle, Menu, X, ArrowRight, Code2, Sparkles } from "lucide-react";
 
 export default function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const navLinks = [
+    { label: "Live Demo", href: "/#demo", isHighlight: true },
     { label: "Services", href: "/#services" },
     { label: "Packages", href: "/#packages" },
     { label: "How We Work", href: "/#how-we-work" },
@@ -47,20 +48,42 @@ export default function Navbar() {
         </Link>
 
         {/* Desktop Navigation Links */}
-        <nav className="hidden items-center gap-7 md:flex">
+        <nav className="hidden items-center gap-6 md:flex">
           {navLinks.map((link) => (
             <Link
               key={link.label}
               href={link.href}
-              className="text-sm font-medium text-slate-300 transition-colors hover:text-emerald-500"
+              className={`text-sm font-medium transition-colors ${
+                link.isHighlight
+                  ? "text-emerald-500 hover:text-emerald-400 font-semibold flex items-center gap-1.5"
+                  : "text-slate-300 hover:text-emerald-500"
+              }`}
             >
+              {link.isHighlight && (
+                <span className="relative flex h-1.5 w-1.5">
+                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                  <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-emerald-500"></span>
+                </span>
+              )}
               {link.label}
             </Link>
           ))}
         </nav>
 
-        {/* Header Actions: Theme Toggle, Hire Our Agency CTA, Mobile Hamburger */}
+        {/* Header Actions: Live Showcase Badge, Theme Toggle, Hire Our Agency CTA, Mobile Hamburger */}
         <div className="flex items-center gap-2 sm:gap-3">
+          {/* Live Showcase Pill Badge */}
+          <a
+            href="/#demo"
+            className="hidden xl:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-brand-elevated border border-emerald-500/30 text-xs font-semibold text-emerald-500 hover:border-emerald-500 transition-all shadow-sm shadow-emerald-500/10"
+          >
+            <span className="relative flex h-2 w-2">
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+              <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+            </span>
+            <span>Live Showcase</span>
+          </a>
+
           {/* Theme Toggle Button */}
           <ThemeToggle />
 
@@ -98,9 +121,16 @@ export default function Navbar() {
                 key={link.label}
                 href={link.href}
                 onClick={() => setMobileMenuOpen(false)}
-                className="flex items-center justify-between rounded-lg px-3 py-2.5 text-base font-medium text-slate-200 hover:bg-brand-elevated hover:text-emerald-500 transition-colors"
+                className={`flex items-center justify-between rounded-lg px-3 py-2.5 text-base font-medium transition-colors ${
+                  link.isHighlight
+                    ? "bg-emerald-500/10 text-emerald-400 border border-emerald-500/30"
+                    : "text-slate-200 hover:bg-brand-elevated hover:text-emerald-500"
+                }`}
               >
-                <span>{link.label}</span>
+                <span className="flex items-center gap-2">
+                  {link.isHighlight && <Sparkles className="h-4 w-4 text-emerald-400" />}
+                  {link.label}
+                </span>
                 <ArrowRight className="h-4 w-4 text-slate-500" />
               </Link>
             ))}
