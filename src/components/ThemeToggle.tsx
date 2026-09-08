@@ -3,7 +3,11 @@
 import { useEffect, useState } from "react";
 import { Sun, Moon } from "lucide-react";
 
-export default function ThemeToggle() {
+interface ThemeToggleProps {
+  isClinic?: boolean;
+}
+
+export default function ThemeToggle({ isClinic = false }: ThemeToggleProps) {
   const [theme, setTheme] = useState<"dark" | "light">("light");
   const [mounted, setMounted] = useState(false);
 
@@ -34,7 +38,11 @@ export default function ThemeToggle() {
   if (!mounted) {
     return (
       <div
-        className="h-9 w-9 sm:h-10 sm:w-10 rounded-lg border border-brand-border bg-brand-elevated opacity-0"
+        className={`h-9 w-9 sm:h-10 sm:w-10 rounded-lg opacity-0 ${
+          isClinic
+            ? "border border-[#E7E5E4] dark:border-[#292524] bg-white dark:bg-[#1C1917]"
+            : "border border-brand-border bg-brand-elevated"
+        }`}
         aria-hidden="true"
       />
     );
@@ -46,10 +54,16 @@ export default function ThemeToggle() {
       onClick={toggleTheme}
       aria-label={`Switch to ${theme === "light" ? "dark" : "light"} mode`}
       title={`Switch to ${theme === "light" ? "dark" : "light"} mode`}
-      className="group relative flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-lg border border-brand-border bg-brand-elevated text-slate-700 dark:text-slate-300 hover:text-emerald-600 dark:hover:text-emerald-400 hover:border-emerald-500/40 transition-all focus:outline-none focus:ring-2 focus:ring-emerald-500/30"
+      className={`group relative flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-lg transition-all focus:outline-none focus:ring-2 ${
+        isClinic
+          ? "border border-[#E7E5E4] dark:border-[#292524] bg-white dark:bg-[#1C1917] text-[#1C1917] dark:text-[#F5F5F4] hover:text-[#D97706] dark:hover:text-[#F59E0B] hover:border-amber-500/40 focus:ring-amber-500/30 shadow-sm"
+          : "border border-brand-border bg-brand-elevated text-slate-700 dark:text-slate-300 hover:text-emerald-600 dark:hover:text-emerald-400 hover:border-emerald-500/40 focus:ring-emerald-500/30"
+      }`}
     >
       {theme === "light" ? (
-        <Moon className="h-4 w-4 sm:h-5 sm:w-5 text-slate-700 transition-transform duration-200 group-hover:-rotate-12" />
+        <Moon className={`h-4 w-4 sm:h-5 sm:w-5 transition-transform duration-200 group-hover:-rotate-12 ${
+          isClinic ? "text-[#57534E] group-hover:text-[#D97706]" : "text-slate-700"
+        }`} />
       ) : (
         <Sun className="h-4 w-4 sm:h-5 sm:w-5 text-amber-400 transition-transform duration-200 group-hover:rotate-45" />
       )}
@@ -57,3 +71,4 @@ export default function ThemeToggle() {
     </button>
   );
 }
+
