@@ -1,4 +1,4 @@
-import { Check, Minus, Sparkles } from "lucide-react";
+import { Check, Minus, ArrowLeftRight } from "lucide-react";
 import Link from "next/link";
 
 interface FeatureRow {
@@ -70,18 +70,18 @@ export default function ComparisonMatrix() {
     if (typeof value === "boolean") {
       return value ? (
         <div className="flex items-center justify-center">
-          <div className="flex h-6 w-6 items-center justify-center rounded-full bg-emerald-500/10 text-emerald-500">
+          <div className="flex h-6 w-6 items-center justify-center rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-400">
             <Check className="h-4 w-4 stroke-[3]" />
           </div>
         </div>
       ) : (
-        <div className="flex items-center justify-center text-slate-400">
-          <Minus className="h-5 w-5 stroke-[2]" />
+        <div className="flex items-center justify-center text-zinc-400 dark:text-slate-600">
+          <Minus className="h-5 w-5 stroke-[2.5]" />
         </div>
       );
     }
     return (
-      <span className="text-xs sm:text-sm font-medium text-slate-200">
+      <span className="text-xs sm:text-sm font-bold text-zinc-950 dark:text-slate-200">
         {value}
       </span>
     );
@@ -92,43 +92,52 @@ export default function ComparisonMatrix() {
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="text-center">
-          <div className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3.5 py-1 text-xs font-semibold text-emerald-400">
+          <div className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3.5 py-1 text-xs font-semibold text-emerald-600 dark:text-emerald-400">
             <span>Clear Scope Boundaries &amp; Deliverables</span>
           </div>
-          <h2 className="mt-3 text-2xl font-black tracking-tight text-white sm:text-4xl md:text-5xl">
+          <h2 className="mt-3 text-2xl font-black tracking-tight text-zinc-950 dark:text-white sm:text-4xl md:text-5xl">
             Compare Our Agency Packages
           </h2>
-          <p className="mx-auto mt-4 max-w-2xl text-sm text-slate-300 sm:text-base">
+          <p className="mx-auto mt-4 max-w-2xl text-sm text-zinc-700 dark:text-slate-300 sm:text-base">
             Detailed breakdown of what our developers build, configure, and deliver for your restaurant.
           </p>
-          <p className="mt-2 text-xs text-slate-400 md:hidden">
-            ← Swipe horizontally on mobile to view all packages →
-          </p>
+          <div className="mt-3 inline-flex items-center gap-1.5 text-xs font-semibold text-zinc-700 dark:text-slate-400 md:hidden bg-brand-elevated px-3 py-1 rounded-full border border-brand-border">
+            <ArrowLeftRight className="h-3.5 w-3.5 text-emerald-500" />
+            <span>Swipe horizontally on mobile to view full matrix</span>
+          </div>
         </div>
 
         {/* Matrix Container */}
         <div className="mt-10 overflow-x-auto rounded-2xl border border-brand-border bg-brand-surface shadow-2xl">
-          <table className="w-full min-w-[580px] border-collapse text-left text-sm">
+          <table className="w-full min-w-[560px] sm:min-w-[620px] border-collapse text-left text-sm">
             <thead>
-              <tr className="border-b border-brand-border bg-brand-dark/90">
-                <th className="p-4 sm:p-5 font-bold text-white w-1/3">
+              <tr className="border-b border-brand-border bg-brand-elevated/80 dark:bg-brand-dark/90">
+                <th className="p-3.5 sm:p-5 font-black text-zinc-950 dark:text-white w-1/3 text-xs sm:text-sm uppercase tracking-wider">
                   Agency Services Included
                 </th>
-                <th className="p-4 sm:p-5 text-center font-bold text-slate-200">
-                  Starter Website
-                  <div className="text-xs font-normal text-slate-400">PKR 5,000 (One-Time)</div>
-                </th>
-                <th className="p-4 sm:p-5 text-center font-bold text-emerald-400 bg-emerald-950/20 border-x border-emerald-500/30 relative">
-                  <div className="absolute -top-3 left-1/2 -translate-x-1/2 rounded-full bg-emerald-500 px-2 py-0.5 text-[10px] font-black uppercase text-brand-dark flex items-center gap-1">
-                    <Sparkles className="h-2.5 w-2.5 fill-brand-dark" />
-                    Popular
+                <th className="p-3.5 sm:p-5 text-center font-black text-zinc-950 dark:text-white">
+                  <div className="text-sm sm:text-base font-extrabold text-zinc-950 dark:text-white">
+                    Starter Website
                   </div>
-                  Pro Dynamic Menu
-                  <div className="text-xs font-normal text-emerald-300">PKR 10,000 (One-Time)</div>
+                  <div className="text-xs font-bold text-zinc-800 dark:text-slate-400 mt-1">
+                    PKR 5,000 (One-Time)
+                  </div>
                 </th>
-                <th className="p-4 sm:p-5 text-center font-bold text-slate-200">
-                  Premium Business
-                  <div className="text-xs font-normal text-slate-400">PKR 15,000 (One-Time)</div>
+                <th className="p-3.5 sm:p-5 text-center font-black text-zinc-950 dark:text-white bg-emerald-500/5 dark:bg-emerald-950/20 border-x border-emerald-500/20">
+                  <div className="text-sm sm:text-base font-extrabold text-zinc-950 dark:text-white">
+                    Pro Dynamic Menu
+                  </div>
+                  <div className="text-xs font-bold text-emerald-700 dark:text-emerald-400 mt-1">
+                    PKR 10,000 (One-Time)
+                  </div>
+                </th>
+                <th className="p-3.5 sm:p-5 text-center font-black text-zinc-950 dark:text-white">
+                  <div className="text-sm sm:text-base font-extrabold text-zinc-950 dark:text-white">
+                    Premium Business
+                  </div>
+                  <div className="text-xs font-bold text-zinc-800 dark:text-slate-400 mt-1">
+                    PKR 15,000 (One-Time)
+                  </div>
                 </th>
               </tr>
             </thead>
@@ -136,48 +145,48 @@ export default function ComparisonMatrix() {
               {rows.map((row, idx) => (
                 <tr
                   key={idx}
-                  className="transition-colors hover:bg-brand-elevated/50"
+                  className="transition-colors hover:bg-brand-elevated/60"
                 >
-                  <td className="p-4 sm:p-5 font-semibold text-slate-200 text-xs sm:text-sm">
+                  <td className="p-3.5 sm:p-5 font-bold text-zinc-950 dark:text-slate-200 text-xs sm:text-sm">
                     {row.service}
                   </td>
-                  <td className="p-4 sm:p-5 text-center">
+                  <td className="p-3.5 sm:p-5 text-center">
                     {renderCellContent(row.starter)}
                   </td>
-                  <td className="p-4 sm:p-5 text-center bg-emerald-950/10 border-x border-emerald-500/20">
+                  <td className="p-3.5 sm:p-5 text-center bg-emerald-500/5 dark:bg-emerald-950/10 border-x border-emerald-500/20">
                     {renderCellContent(row.pro)}
                   </td>
-                  <td className="p-4 sm:p-5 text-center">
+                  <td className="p-3.5 sm:p-5 text-center">
                     {renderCellContent(row.premium)}
                   </td>
                 </tr>
               ))}
             </tbody>
             <tfoot>
-              <tr className="border-t border-brand-border bg-brand-dark/70">
-                <td className="p-4 sm:p-5 font-semibold text-slate-400 text-xs">
+              <tr className="border-t border-brand-border bg-brand-elevated/80 dark:bg-brand-dark/70">
+                <td className="p-3.5 sm:p-5 font-bold text-zinc-800 dark:text-slate-400 text-xs">
                   Full Scope Document
                 </td>
-                <td className="p-4 sm:p-5 text-center">
+                <td className="p-3.5 sm:p-5 text-center">
                   <Link
                     href="/packages/starter-agency-website/"
-                    className="text-xs font-bold text-emerald-400 hover:underline"
+                    className="inline-flex items-center text-xs font-extrabold text-emerald-600 dark:text-emerald-400 hover:underline"
                   >
                     View Scope →
                   </Link>
                 </td>
-                <td className="p-4 sm:p-5 text-center bg-emerald-950/20 border-x border-emerald-500/30">
+                <td className="p-3.5 sm:p-5 text-center bg-emerald-500/5 dark:bg-emerald-950/20 border-x border-emerald-500/20">
                   <Link
                     href="/packages/pro-dynamic-website/"
-                    className="text-xs font-bold text-emerald-400 hover:underline"
+                    className="inline-flex items-center text-xs font-extrabold text-emerald-600 dark:text-emerald-400 hover:underline"
                   >
                     View Scope →
                   </Link>
                 </td>
-                <td className="p-4 sm:p-5 text-center">
+                <td className="p-3.5 sm:p-5 text-center">
                   <Link
                     href="/packages/premium-business-suite/"
-                    className="text-xs font-bold text-emerald-400 hover:underline"
+                    className="inline-flex items-center text-xs font-extrabold text-emerald-600 dark:text-emerald-400 hover:underline"
                   >
                     View Scope →
                   </Link>
