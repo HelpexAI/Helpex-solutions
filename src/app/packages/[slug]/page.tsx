@@ -2,7 +2,7 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { packagesData } from "@/data/packagesData";
-import { siteConfig } from "@/data/siteConfig";
+import { siteConfig, promotionalDiscount, getDiscountedPrice } from "@/data/siteConfig";
 import { getWhatsAppUrl } from "@/lib/utils";
 import {
   ArrowLeft,
@@ -55,9 +55,18 @@ export default function PackageDetailPage({ params }: Props) {
     notFound();
   }
 
-  const claimWhatsAppUrl = getWhatsAppUrl(
-    `Hi ${siteConfig.agencyName}! I want to hire your agency for the ${pkg.name} (${pkg.priceCurrency} ${pkg.priceAmount.toLocaleString()}) for my restaurant.`
-  );
+  const isPromo = promotionalDiscount.active;
+  const discountedPrice = isPromo
+    ? getDiscountedPrice(pkg.priceAmount, promotionalDiscount.percentage)
+    : pkg.priceAmount;
+
+  const claimWhatsAppUrl = isPromo
+    ? getWhatsAppUrl(
+        `Hi ${siteConfig.agencyName}! I want to claim the 40% Launch Discount for the ${pkg.name} (PKR ${discountedPrice.toLocaleString()} instead of PKR ${pkg.priceAmount.toLocaleString()}) for my restaurant.`
+      )
+    : getWhatsAppUrl(
+        `Hi ${siteConfig.agencyName}! I want to hire your agency for the ${pkg.name} (${pkg.priceCurrency} ${pkg.priceAmount.toLocaleString()}) for my restaurant.`
+      );
 
   return (
     <div className="py-8 sm:py-12 lg:py-16">
@@ -272,16 +281,38 @@ export default function PackageDetailPage({ params }: Props) {
 
               {/* Price */}
               <div className="mt-4">
+                {isPromo && (
+                  <div className="mb-2.5 flex items-center justify-between">
+                    <span className="inline-flex items-center gap-1 rounded-md bg-amber-500/15 border border-amber-500/30 px-2 py-0.5 text-[11px] font-extrabold text-amber-600 dark:text-amber-400">
+                      🔥 40% OFF · First 5 Only
+                    </span>
+                    <span className="rounded bg-emerald-500/15 px-1.5 py-0.5 text-[10px] font-black uppercase text-emerald-600 dark:text-emerald-400 border border-emerald-500/30">
+                      Save 40%
+                    </span>
+                  </div>
+                )}
+
                 <div className="flex items-baseline gap-2">
-                  <span className="text-sm font-bold text-emerald-400">
+                  <span className="text-sm font-bold text-emerald-600 dark:text-emerald-400">
                     {pkg.priceCurrency}
                   </span>
-                  <span className="text-4xl font-black text-white">
-                    {pkg.priceAmount.toLocaleString()}
-                  </span>
+                  {isPromo ? (
+                    <div className="flex items-baseline gap-2">
+                      <span className="text-4xl font-black text-zinc-950 dark:text-white">
+                        {discountedPrice.toLocaleString()}
+                      </span>
+                      <span className="text-base font-semibold text-slate-400 line-through">
+                        {pkg.priceAmount.toLocaleString()}
+                      </span>
+                    </div>
+                  ) : (
+                    <span className="text-4xl font-black text-zinc-950 dark:text-white">
+                      {pkg.priceAmount.toLocaleString()}
+                    </span>
+                  )}
                 </div>
-                <div className="text-xs font-medium text-slate-400 mt-1">
-                  Billing Term: <strong className="text-slate-200">{pkg.billingFrequency}</strong>
+                <div className="text-xs font-medium text-slate-500 dark:text-slate-400 mt-1">
+                  Billing Term: <strong className="text-zinc-800 dark:text-slate-200">{pkg.billingFrequency}</strong>
                 </div>
               </div>
 

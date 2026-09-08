@@ -1,17 +1,26 @@
 import Link from "next/link";
 import { PackageDetail } from "@/data/packagesData";
-import { siteConfig } from "@/data/siteConfig";
+import { siteConfig, promotionalDiscount, getDiscountedPrice } from "@/data/siteConfig";
 import { getWhatsAppUrl } from "@/lib/utils";
-import { Check, ArrowRight, MessageCircle, Sparkles, Clock, Globe } from "lucide-react";
+import { Check, ArrowRight, MessageCircle, Sparkles, Clock, Globe, Flame } from "lucide-react";
 
 interface PackageCardProps {
   pkg: PackageDetail;
 }
 
 export default function PackageCard({ pkg }: PackageCardProps) {
-  const whatsappUrl = getWhatsAppUrl(
-    `Hi ${siteConfig.agencyName}! I would like to hire your agency for the ${pkg.name} (${pkg.priceCurrency} ${pkg.priceAmount.toLocaleString()}).`
-  );
+  const isPromo = promotionalDiscount.active;
+  const discountedPrice = isPromo
+    ? getDiscountedPrice(pkg.priceAmount, promotionalDiscount.percentage)
+    : pkg.priceAmount;
+
+  const whatsappUrl = isPromo
+    ? getWhatsAppUrl(
+        `Hi ${siteConfig.agencyName}! I want to claim the 40% Launch Discount for the ${pkg.name} (PKR ${discountedPrice.toLocaleString()} instead of PKR ${pkg.priceAmount.toLocaleString()}) for my restaurant.`
+      )
+    : getWhatsAppUrl(
+        `Hi ${siteConfig.agencyName}! I would like to hire your agency for the ${pkg.name} (${pkg.priceCurrency} ${pkg.priceAmount.toLocaleString()}).`
+      );
 
   return (
     <div
@@ -33,10 +42,10 @@ export default function PackageCard({ pkg }: PackageCardProps) {
         {/* Package Title & Tagline */}
         <div className="flex items-start justify-between">
           <div>
-            <h3 className="text-xl font-bold text-white sm:text-2xl">
+            <h3 className="text-xl font-bold text-zinc-950 dark:text-white sm:text-2xl">
               {pkg.name}
             </h3>
-            <p className="mt-2 text-xs leading-relaxed text-slate-400 sm:text-sm min-h-[40px]">
+            <p className="mt-2 text-xs leading-relaxed text-zinc-600 dark:text-slate-400 sm:text-sm min-h-[40px]">
               {pkg.tagline}
             </p>
           </div>
@@ -44,46 +53,72 @@ export default function PackageCard({ pkg }: PackageCardProps) {
 
         {/* Pricing Block */}
         <div className="mt-5 rounded-xl border border-brand-border/60 bg-brand-dark/60 p-4">
-          <div className="flex items-baseline gap-1.5">
-            <span className="text-xs font-semibold text-emerald-400 uppercase tracking-wider">
+          {/* 40% OFF Banner (One-click toggleable) */}
+          {isPromo && (
+            <div className="mb-2.5 flex items-center justify-between gap-2">
+              <span className="inline-flex items-center gap-1 rounded-md bg-amber-500/15 border border-amber-500/30 px-2 py-0.5 text-[11px] font-extrabold text-amber-600 dark:text-amber-400">
+                <Flame className="h-3 w-3 fill-amber-500 text-amber-500" />
+                <span>40% OFF · First 5 Only</span>
+              </span>
+              <span className="rounded bg-emerald-500/15 px-1.5 py-0.5 text-[10px] font-black uppercase text-emerald-600 dark:text-emerald-400 border border-emerald-500/30">
+                Save 40%
+              </span>
+            </div>
+          )}
+
+          <div className="flex items-baseline gap-2">
+            <span className="text-xs font-bold text-emerald-600 dark:text-emerald-400 uppercase tracking-wider">
               {pkg.priceCurrency}
             </span>
-            <span className="text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
-              {pkg.priceAmount.toLocaleString()}
-            </span>
-            <span className="text-xs text-slate-400 font-medium">
+
+            {isPromo ? (
+              <div className="flex items-baseline gap-2">
+                <span className="text-3xl font-extrabold tracking-tight text-zinc-950 dark:text-white sm:text-4xl">
+                  {discountedPrice.toLocaleString()}
+                </span>
+                <span className="text-sm font-semibold text-slate-400 line-through">
+                  {pkg.priceAmount.toLocaleString()}
+                </span>
+              </div>
+            ) : (
+              <span className="text-3xl font-extrabold tracking-tight text-zinc-950 dark:text-white sm:text-4xl">
+                {pkg.priceAmount.toLocaleString()}
+              </span>
+            )}
+
+            <span className="text-xs text-zinc-600 dark:text-slate-400 font-medium">
               / {pkg.billingFrequency}
             </span>
           </div>
 
           {pkg.domainNote && (
-            <p className="mt-2 text-[11px] leading-tight text-amber-400/90 flex items-center gap-1">
+            <p className="mt-2 text-[11px] leading-tight text-amber-500/90 dark:text-amber-400/90 flex items-center gap-1 font-medium">
               <Globe className="h-3 w-3 shrink-0" />
               <span>{pkg.domainNote}</span>
             </p>
           )}
 
-          <div className="mt-2 text-[11px] text-slate-400 flex items-center gap-1">
-            <Clock className="h-3 w-3 text-emerald-400 shrink-0" />
+          <div className="mt-2 text-[11px] text-zinc-600 dark:text-slate-400 flex items-center gap-1 font-medium">
+            <Clock className="h-3 w-3 text-emerald-500 shrink-0" />
             <span>Delivery: {pkg.deliveryTimeline}</span>
           </div>
         </div>
 
         {/* Target Audience */}
-        <div className="mt-5 text-xs text-slate-300">
-          <span className="font-semibold text-slate-400">Best Fit: </span>
+        <div className="mt-5 text-xs text-zinc-700 dark:text-slate-300">
+          <span className="font-bold text-zinc-900 dark:text-slate-400">Best Fit: </span>
           <span>{pkg.targetAudience}</span>
         </div>
 
         {/* Features Summary */}
         <div className="mt-6 border-t border-brand-border/80 pt-5">
-          <h4 className="text-xs font-bold uppercase tracking-wider text-slate-400">
+          <h4 className="text-xs font-bold uppercase tracking-wider text-zinc-800 dark:text-slate-400">
             Agency Deliverables:
           </h4>
           <ul className="mt-3 space-y-2.5">
             {pkg.featuresSummary.map((feature, idx) => (
-              <li key={idx} className="flex items-start gap-2 text-xs sm:text-sm text-slate-300">
-                <div className="mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-emerald-500/10 text-emerald-400">
+              <li key={idx} className="flex items-start gap-2 text-xs sm:text-sm text-zinc-800 dark:text-slate-300 font-medium">
+                <div className="mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-400">
                   <Check className="h-3 w-3 stroke-[3]" />
                 </div>
                 <span>{feature}</span>
@@ -103,20 +138,22 @@ export default function PackageCard({ pkg }: PackageCardProps) {
           className={`flex w-full items-center justify-center gap-2 rounded-xl py-3 px-4 text-center text-xs sm:text-sm font-bold transition-all ${
             pkg.isPopular
               ? "btn-emerald-glow bg-emerald-500 text-brand-dark hover:bg-emerald-400 shadow-emerald-glow"
-              : "bg-brand-elevated text-emerald-400 border border-emerald-500/30 hover:bg-emerald-500 hover:text-brand-dark"
+              : "bg-brand-elevated text-emerald-600 dark:text-emerald-400 border border-emerald-500/30 hover:bg-emerald-500 hover:text-brand-dark"
           }`}
         >
           <MessageCircle className="h-4 w-4 fill-current" />
-          <span>{pkg.ctaText}</span>
+          <span>
+            {isPromo ? `Claim 40% Off on WhatsApp` : pkg.ctaText}
+          </span>
         </a>
 
         {/* View Details Link */}
         <Link
           href={`/packages/${pkg.slug}/`}
-          className="flex w-full items-center justify-center gap-1.5 rounded-xl border border-slate-800 bg-transparent py-2.5 px-4 text-center text-xs sm:text-sm font-medium text-slate-300 hover:border-slate-700 hover:bg-brand-surface hover:text-white transition-colors"
+          className="flex w-full items-center justify-center gap-1.5 rounded-xl border border-brand-border bg-transparent py-2.5 px-4 text-center text-xs sm:text-sm font-semibold text-zinc-700 dark:text-slate-300 hover:border-emerald-500/50 hover:bg-brand-surface hover:text-zinc-950 dark:hover:text-white transition-colors"
         >
           <span>View Scope &amp; Specifications</span>
-          <ArrowRight className="h-3.5 w-3.5 text-slate-400" />
+          <ArrowRight className="h-3.5 w-3.5 text-zinc-400" />
         </Link>
       </div>
     </div>
