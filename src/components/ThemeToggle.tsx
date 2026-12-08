@@ -57,7 +57,7 @@ export default function ThemeToggle({ isClinic = false }: ThemeToggleProps) {
       className={`group relative flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-lg transition-all focus:outline-none focus:ring-2 ${
         isClinic
           ? "border border-[#E7E5E4] dark:border-[#292524] bg-white dark:bg-[#1C1917] text-[#1C1917] dark:text-[#F5F5F4] hover:text-[#D97706] dark:hover:text-[#F59E0B] hover:border-amber-500/40 focus:ring-amber-500/30 shadow-sm"
-          : "border border-brand-border bg-brand-elevated text-slate-700 dark:text-slate-300 hover:text-emerald-600 dark:hover:text-emerald-400 hover:border-emerald-500/40 focus:ring-emerald-500/30"
+          : "border border-slate-200 dark:border-brand-border bg-slate-50 dark:bg-brand-elevated text-slate-700 dark:text-slate-300 hover:text-primary-500 dark:hover:text-primary-400 hover:border-primary-500/40 focus:ring-primary-500/30"
       }`}
     >
       {theme === "light" ? (

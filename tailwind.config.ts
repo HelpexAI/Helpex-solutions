@@ -10,22 +10,37 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
+        primary: {
+          50: "#eff5fc",
+          100: "#dce9f8",
+          200: "#b8d2f0",
+          300: "#85b2e5",
+          400: "#5592dc",
+          500: "#18529b",
+          600: "#144583",
+          700: "#10386b",
+          800: "#0c2b54",
+          900: "#081e3b",
+          950: "#071a33",
+        },
         brand: {
           dark: "rgb(var(--brand-dark) / <alpha-value>)",
           surface: "rgb(var(--brand-surface) / <alpha-value>)",
           elevated: "rgb(var(--brand-elevated) / <alpha-value>)",
           border: "rgb(var(--brand-border) / <alpha-value>)",
-          emerald: "#10B981",
-          emeraldDark: "#059669",
-          emeraldLight: "#34D399",
+          emerald: "#18529b",
+          emeraldDark: "#144583",
+          emeraldLight: "#5592dc",
         },
       },
       fontFamily: {
-        sans: ['Inter', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+        sans: ['var(--font-sans)', 'Plus Jakarta Sans', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
       },
       boxShadow: {
-        'emerald-glow': '0 0 25px rgba(16, 185, 129, 0.35)',
-        'emerald-glow-sm': '0 0 15px rgba(16, 185, 129, 0.2)',
+        'primary-glow': '0 0 25px rgba(24, 82, 155, 0.45)',
+        'primary-glow-sm': '0 0 15px rgba(24, 82, 155, 0.25)',
+        'emerald-glow': '0 0 25px rgba(24, 82, 155, 0.45)',
+        'emerald-glow-sm': '0 0 15px rgba(24, 82, 155, 0.25)',
       },
     },
   },

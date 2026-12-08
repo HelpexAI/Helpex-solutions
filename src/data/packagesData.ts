@@ -8,6 +8,7 @@ export interface PackageDetail {
   priceCurrency: string;
   billingFrequency: string;
   domainNote?: string;
+  recurringAddonNote?: string;
   targetAudience: string;
   idealFor: string[];
   featuresSummary: string[];
@@ -214,6 +215,70 @@ export const packagesData: PackageDetail[] = [
     deliveryTimeline: "4 to 5 Business Days",
     revisions: "1 Revision Round",
     ctaText: "Hire Us for Premium Suite"
+  },
+  {
+    slug: "enterprise-ai-inventory-suite",
+    name: "Full Automation & AI Suite",
+    tagline: "Full custom restaurant website with Admin Panel, Inventory Management, and optional AI Receptionist.",
+    priceAmount: 30000,
+    priceCurrency: "PKR",
+    billingFrequency: "One-Time Development Fee",
+    domainNote: "+ Domain Cost (paid directly or billed at registrar cost)",
+    recurringAddonNote: "+ PKR 2,000 / month if AI Receptionist is added (LLM cost)",
+    targetAudience: "Growing restaurants, busy kitchens, and multi-channel dining brands automating operations.",
+    idealFor: [
+      "Managing live menu items alongside daily stock and ingredient inventory",
+      "Adding an AI Receptionist to handle customer questions and order guidance 24/7",
+      "Running a complete custom .com / .pk restaurant platform with full admin control"
+    ],
+    featuresSummary: [
+      "Full Custom Restaurant Website (Menu, Story, Contact & Location)",
+      "Add to Cart with Formatted WhatsApp Order Checkout",
+      "Full Admin Panel (Manage Menu, Orders, Prices, Details & Theme)",
+      "Inventory Management System (Stock & Item Availability Tracking)",
+      "AI Receptionist Integration (Automated Guest Queries & Order Assistant)",
+      "+ PKR 2,000 / Month LLM Cost (Only if AI Receptionist is Added)",
+      "Custom Domain Attachment (.com / .pk) & SSL Setup (+ Domain Cost)",
+      "Custom Printable Table QR Code Design",
+      "2 Years Free Cloud Hosting & Technical Bug Support"
+    ],
+    whatsIncluded: [
+      {
+        title: "Full Custom Restaurant Website & Domain Setup",
+        desc: "Custom multi-page restaurant website connected to your official .com or .pk domain with Cloudflare SSL and high-speed edge caching."
+      },
+      {
+        title: "Admin Panel + Inventory Management",
+        desc: "Unified dashboard to manage menu items, pricing, order workflow, stock levels, and out-of-stock automation in real time."
+      },
+      {
+        title: "AI Receptionist (Optional Add-On)",
+        desc: "Smart AI receptionist trained on your menu, timings, location, and policies to answer guest questions and guide orders. Carries a PKR 2,000/month LLM usage fee only when enabled."
+      },
+      {
+        title: "Table QR Codes & 2 Years Cloud Hosting",
+        desc: "Print-ready table QR graphics plus 2 years of cloud hosting and technical bug support."
+      }
+    ],
+    whatsNotIncluded: [
+      {
+        title: "Yearly Domain Registration Cost",
+        desc: "Official domain registration (.com / .pk) is paid directly by you or billed at exact registrar cost."
+      },
+      {
+        title: "AI Receptionist Monthly LLM Fee (Optional)",
+        desc: "If you choose to enable the AI Receptionist, an ongoing PKR 2,000/month fee applies to cover LLM API usage."
+      }
+    ],
+    priceBreakdown: [
+      { item: "Full Custom Restaurant Website & Brand UI", cost: "PKR 10,000" },
+      { item: "Admin Panel & Inventory Management System", cost: "PKR 12,000" },
+      { item: "AI Receptionist Setup, Domain DNS & 2-Year Hosting", cost: "PKR 8,000" },
+      { item: "Total One-Time Fee (+ Domain Cost)", cost: "PKR 30,000" }
+    ],
+    deliveryTimeline: "7 to 10 Business Days",
+    revisions: "2 Revision Rounds",
+    ctaText: "Hire Us for Full AI & Inventory Suite"
   },
   {
     slug: "managed-agency-retainer",

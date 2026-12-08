@@ -3,20 +3,16 @@
 import { useState } from "react";
 import { siteConfig } from "@/data/siteConfig";
 import { getWhatsAppUrl } from "@/lib/utils";
+import FaqAccordion from "@/components/FaqAccordion";
 import {
-  Phone,
   Mail,
   MapPin,
   MessageCircle,
-  ChevronDown,
   Sparkles,
   Send,
-  HelpCircle,
-  Code2,
 } from "lucide-react";
 
 export default function ContactSection() {
-  const [openFaq, setOpenFaq] = useState<number | null>(0);
   const [customMsg, setCustomMsg] = useState("");
 
   const faqs = [
@@ -53,7 +49,11 @@ export default function ContactSection() {
     },
     {
       label: "Book Full Business Suite (PKR 15,000)",
-      msg: `Hi ${siteConfig.agencyName}! I want to book the Premium Business Suite with custom domain attachment (PKR 15,000).`,
+      msg: `Hi ${siteConfig.agencyName}! I want to book the Premium Business Suite with custom domain attachment (PKR 15,000 + domain cost).`,
+    },
+    {
+      label: "Full AI & Inventory Suite (PKR 30,000)",
+      msg: `Hi ${siteConfig.agencyName}! I'm interested in the Full Automation & AI Suite (PKR 30,000 + domain cost, with optional PKR 2,000/mo AI Receptionist).`,
     },
     {
       label: "General Question / Custom Request",
@@ -69,17 +69,17 @@ export default function ContactSection() {
   };
 
   return (
-    <section id="contact" className="py-16 sm:py-24 relative overflow-hidden">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <section id="contact" className="py-16 sm:py-24 bg-[#F8FAFC] dark:bg-brand-dark relative overflow-hidden">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         {/* Section Heading */}
         <div className="text-center">
-          <div className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3.5 py-1 text-xs font-semibold text-emerald-400">
+          <div className="inline-flex items-center gap-1.5 rounded-full border border-primary-500/25 bg-primary-500/10 px-3.5 py-1 text-xs font-semibold text-primary-500 dark:text-primary-400">
             <span>Direct Developer Communication</span>
           </div>
-          <h2 className="mt-3 text-2xl font-black tracking-tight text-white sm:text-4xl md:text-5xl">
-            Ready to Build Your Restaurant&apos;s Website?
+          <h2 className="mt-3 text-2xl font-bold tracking-[-0.025em] text-slate-950 dark:text-white sm:text-4xl md:text-5xl">
+            Ready to build your restaurant&apos;s website?
           </h2>
-          <p className="mx-auto mt-4 max-w-2xl text-sm text-slate-300 sm:text-base">
+          <p className="mx-auto mt-4 max-w-2xl text-sm text-slate-600 dark:text-slate-300 sm:text-base">
             Message our team on WhatsApp. Share your restaurant name and menu, and we will get your project started within 24 hours.
           </p>
         </div>
@@ -90,57 +90,57 @@ export default function ContactSection() {
             href={getWhatsAppUrl(`Hello ${siteConfig.agencyName}, I would like to discuss building a website for my restaurant.`)}
             target="_blank"
             rel="noopener noreferrer"
-            className="group flex items-center gap-4 rounded-xl border border-brand-border bg-brand-surface p-5 transition-all hover:border-emerald-500/50 hover:bg-brand-elevated"
+            className="group flex items-center gap-4 rounded-2xl border border-slate-200/90 dark:border-brand-border bg-white dark:bg-brand-surface p-5 shadow-sm transition-all hover:border-primary-500/50"
           >
-            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-emerald-500/10 text-emerald-500 group-hover:bg-emerald-500 group-hover:text-brand-dark transition-colors">
+            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-primary-500/10 text-primary-500 dark:text-primary-400 group-hover:bg-primary-500 group-hover:!text-white transition-colors">
               <MessageCircle className="h-6 w-6" />
             </div>
             <div>
-              <div className="text-xs font-bold uppercase tracking-wider text-slate-400">Direct WhatsApp / Call</div>
-              <div className="text-base font-bold text-white group-hover:text-emerald-400 transition-colors">
+              <div className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Direct WhatsApp / Call</div>
+              <div className="text-base font-bold text-slate-950 dark:text-white group-hover:text-primary-500 dark:group-hover:text-primary-400 transition-colors">
                 {siteConfig.phoneDisplay}
               </div>
-              <div className="text-xs text-slate-400">Chat directly with a developer</div>
+              <div className="text-xs text-slate-500 dark:text-slate-400">Chat directly with a developer</div>
             </div>
           </a>
 
           <a
             href={`mailto:${siteConfig.supportEmail}`}
-            className="group flex items-center gap-4 rounded-xl border border-brand-border bg-brand-surface p-5 transition-all hover:border-emerald-500/50 hover:bg-brand-elevated"
+            className="group flex items-center gap-4 rounded-2xl border border-slate-200/90 dark:border-brand-border bg-white dark:bg-brand-surface p-5 shadow-sm transition-all hover:border-primary-500/50"
           >
-            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-emerald-500/10 text-emerald-500 group-hover:bg-emerald-500 group-hover:text-brand-dark transition-colors">
+            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-primary-500/10 text-primary-500 dark:text-primary-400 group-hover:bg-primary-500 group-hover:!text-white transition-colors">
               <Mail className="h-6 w-6" />
             </div>
             <div>
-              <div className="text-xs font-bold uppercase tracking-wider text-slate-400">Official Agency Email</div>
-              <div className="text-base font-bold text-white group-hover:text-emerald-400 transition-colors break-all">
+              <div className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Official Agency Email</div>
+              <div className="text-base font-bold text-slate-950 dark:text-white group-hover:text-primary-500 dark:group-hover:text-primary-400 transition-colors break-all">
                 {siteConfig.supportEmail}
               </div>
-              <div className="text-xs text-slate-400">For formal scope quotes &amp; billing</div>
+              <div className="text-xs text-slate-500 dark:text-slate-400">For formal scope quotes &amp; billing</div>
             </div>
           </a>
 
-          <div className="flex items-center gap-4 rounded-xl border border-brand-border bg-brand-surface p-5">
-            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-emerald-500/10 text-emerald-500">
+          <div className="flex items-center gap-4 rounded-2xl border border-slate-200/90 dark:border-brand-border bg-white dark:bg-brand-surface p-5 shadow-sm">
+            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-primary-500/10 text-primary-500 dark:text-primary-400">
               <MapPin className="h-6 w-6" />
             </div>
             <div>
-              <div className="text-xs font-bold uppercase tracking-wider text-slate-400">Development Studio</div>
-              <div className="text-sm font-bold text-white">
+              <div className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Development Studio</div>
+              <div className="text-sm font-bold text-slate-950 dark:text-white">
                 {siteConfig.officeLocation}
               </div>
-              <div className="text-xs text-slate-400">Hand-coded client delivery worldwide</div>
+              <div className="text-xs text-slate-500 dark:text-slate-400">Hand-coded client delivery worldwide</div>
             </div>
           </div>
         </div>
 
         {/* Interactive WhatsApp Quick Message Trigger */}
-        <div className="mt-10 rounded-2xl border border-emerald-500/30 bg-brand-surface p-6 sm:p-8">
-          <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-emerald-400">
+        <div className="mt-10 rounded-3xl border border-primary-500/25 bg-white dark:bg-brand-surface p-6 sm:p-8 shadow-sm">
+          <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-primary-500 dark:text-primary-400">
             <Sparkles className="h-4 w-4" />
             <span>Instant Project Inquiry</span>
           </div>
-          <h3 className="mt-1 text-lg font-bold text-white sm:text-xl">
+          <h3 className="mt-1 text-lg font-bold text-slate-950 dark:text-white sm:text-xl">
             Choose a quick package to discuss or type your restaurant requirements
           </h3>
 
@@ -152,9 +152,9 @@ export default function ContactSection() {
                 href={getWhatsAppUrl(item.msg)}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-lg border border-slate-700 bg-brand-elevated px-3.5 py-2 text-xs font-semibold text-slate-200 hover:border-emerald-500/50 hover:bg-brand-surface hover:text-emerald-500 transition-all"
+                className="inline-flex items-center gap-2 rounded-full border border-slate-300/80 dark:border-slate-700 bg-slate-100/80 dark:bg-brand-elevated px-4 py-2 text-xs font-semibold text-slate-800 dark:text-slate-200 hover:border-primary-500/50 hover:bg-white dark:hover:bg-brand-surface hover:text-primary-500 dark:hover:text-primary-400 transition-all"
               >
-                <MessageCircle className="h-3.5 w-3.5 text-emerald-500" />
+                <MessageCircle className="h-3.5 w-3.5 text-primary-500 dark:text-primary-400" />
                 <span>{item.label}</span>
               </a>
             ))}
@@ -167,11 +167,11 @@ export default function ContactSection() {
               value={customMsg}
               onChange={(e) => setCustomMsg(e.target.value)}
               placeholder="e.g. Hi! I run a cafe in I-10 Islamabad with 15 tables. I need a WhatsApp menu with table QR codes..."
-              className="flex-1 rounded-xl border border-slate-700 bg-brand-dark px-4 py-3 text-sm text-white placeholder-slate-500 focus:border-emerald-500 focus:outline-none focus:ring-1 focus:ring-emerald-500"
+              className="flex-1 rounded-full border border-slate-200 dark:border-slate-700 bg-[#F8FAFC] dark:bg-brand-dark px-5 py-3 text-sm text-slate-900 dark:text-white placeholder-slate-400 focus:border-primary-500 focus:outline-none focus:ring-1 focus:ring-primary-500"
             />
             <button
               type="submit"
-              className="btn-emerald-glow flex items-center justify-center gap-2 rounded-xl bg-emerald-500 px-6 py-3 text-sm font-bold text-brand-dark hover:bg-emerald-400 transition-colors shrink-0"
+              className="btn-primary-glow flex items-center justify-center gap-2 rounded-full bg-primary-500 px-6 py-3 text-sm font-bold !text-white hover:bg-primary-600 transition-colors shrink-0"
             >
               <span>Send to Developer</span>
               <Send className="h-4 w-4" />
@@ -180,46 +180,8 @@ export default function ContactSection() {
         </div>
 
         {/* Agency FAQs Accordion */}
-        <div id="agency-faq" className="mt-16">
-          <div className="text-center">
-            <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-emerald-400">
-              <HelpCircle className="h-4 w-4" />
-              <span>Agency FAQ</span>
-            </div>
-            <h3 className="mt-2 text-xl font-bold text-white sm:text-3xl">
-              Frequently Asked Questions
-            </h3>
-          </div>
-
-          <div className="mx-auto mt-8 max-w-3xl space-y-3">
-            {faqs.map((faq, idx) => {
-              const isOpen = openFaq === idx;
-              return (
-                <div
-                  key={idx}
-                  className="rounded-xl border border-brand-border bg-brand-surface overflow-hidden transition-colors hover:border-slate-700"
-                >
-                  <button
-                    type="button"
-                    onClick={() => setOpenFaq(isOpen ? null : idx)}
-                    className="flex w-full items-center justify-between p-4 sm:p-5 text-left text-sm sm:text-base font-semibold text-white focus:outline-none"
-                  >
-                    <span>{faq.q}</span>
-                    <ChevronDown
-                      className={`h-5 w-5 text-emerald-500 shrink-0 transition-transform duration-200 ${
-                        isOpen ? "rotate-180" : ""
-                      }`}
-                    />
-                  </button>
-                  {isOpen && (
-                    <div className="px-4 pb-5 sm:px-5 text-xs sm:text-sm leading-relaxed text-slate-300 border-t border-brand-border/60 pt-3">
-                      {faq.a}
-                    </div>
-                  )}
-                </div>
-              );
-            })}
-          </div>
+        <div className="mt-20">
+          <FaqAccordion items={faqs} />
         </div>
       </div>
     </section>

@@ -2,7 +2,7 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { clinicPackages } from "@/data/clinicPackagesData";
-import { siteConfig } from "@/data/siteConfig";
+import { siteConfig, verticalVisibility, packageDisplayConfig } from "@/data/siteConfig";
 import { getWhatsAppUrl } from "@/lib/utils";
 import {
   ArrowLeft,
@@ -33,6 +33,12 @@ export async function generateStaticParams() {
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  if (!verticalVisibility.clinics || !packageDisplayConfig.showScopeDetails) {
+    return {
+      title: "Page Not Found",
+      robots: { index: false, follow: false },
+    };
+  }
   const pkg = clinicPackages.find((p) => p.slug === params.slug);
   if (!pkg) {
     return { title: "Package Not Found" };
@@ -48,6 +54,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default function ClinicPackageDetailPage({ params }: Props) {
+  if (!verticalVisibility.clinics || !packageDisplayConfig.showScopeDetails) {
+    notFound();
+  }
+
   const pkg = clinicPackages.find((p) => p.slug === params.slug);
 
   if (!pkg) {
