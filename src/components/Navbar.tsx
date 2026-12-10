@@ -18,30 +18,43 @@ import {
   Bot,
   GraduationCap,
   ExternalLink,
+  Dumbbell,
+  Briefcase,
+  type LucideIcon,
 } from "lucide-react";
+
+interface NavItem {
+  label: string;
+  href: string;
+  icon: LucideIcon;
+  external: boolean;
+}
+
+type MenuKey = "services" | "products";
 
 export default function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [servicesOpen, setServicesOpen] = useState(false);
-  const [mobileServicesOpen, setMobileServicesOpen] = useState(true);
-  const dropdownRef = useRef<HTMLDivElement>(null);
+  const [openMenu, setOpenMenu] = useState<MenuKey | null>(null);
+  const [mobileOpen, setMobileOpen] = useState<Record<MenuKey, boolean>>({
+    services: true,
+    products: true,
+  });
+  const navRef = useRef<HTMLElement>(null);
   const pathname = usePathname();
 
   useEffect(() => {
-    setServicesOpen(false);
+    setOpenMenu(null);
     setMobileMenuOpen(false);
   }, [pathname]);
 
   useEffect(() => {
     function handleClickOutside(event: MouseEvent) {
-      if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) {
-        setServicesOpen(false);
+      if (navRef.current && !navRef.current.contains(event.target as Node)) {
+        setOpenMenu(null);
       }
     }
     function handleEscape(event: KeyboardEvent) {
-      if (event.key === "Escape") {
-        setServicesOpen(false);
-      }
+      if (event.key === "Escape") setOpenMenu(null);
     }
     document.addEventListener("mousedown", handleClickOutside);
     document.addEventListener("keydown", handleEscape);
@@ -51,55 +64,109 @@ export default function Navbar() {
     };
   }, []);
 
-  const serviceItems = [
-    {
-      label: "Restaurants & Cafes",
-      href: "/restaurants",
-      icon: UtensilsCrossed,
-      external: false,
-    },
+  const serviceItems: NavItem[] = [
+    { label: "Restaurants & Cafes", href: "/restaurants", icon: UtensilsCrossed, external: false },
     ...(verticalVisibility.clinics
-      ? [
-          {
-            label: "Clinics & Medical",
-            href: "/clinics",
-            icon: Stethoscope,
-            external: false,
-          },
-        ]
+      ? [{ label: "Clinics & Medical", href: "/clinics", icon: Stethoscope, external: false }]
       : []),
     ...(verticalVisibility.fyp
-      ? [
-          {
-            label: "University FYP Help",
-            href: "/fyp",
-            icon: GraduationCap,
-            external: false,
-          },
-        ]
+      ? [{ label: "University FYP Help", href: "/fyp", icon: GraduationCap, external: false }]
       : []),
-    {
-      label: "AI Receptionist (Standalone)",
-      href: "https://receptionist.helpexai.com/",
-      icon: Bot,
-      external: true,
-    },
   ];
 
-  // Order: Home -> Services -> Blogs (second last) -> About Us (rightmost)
+  const productItems: NavItem[] = [
+    { label: "FitOps", href: "https://fitops.helpexai.com/", icon: Dumbbell, external: true },
+    { label: "BusinessOS", href: "https://business.helpexai.com/", icon: Briefcase, external: true },
+    { label: "AI Receptionist", href: "https://receptionist.helpexai.com/", icon: Bot, external: true },
+  ];
+
+  const dropdowns: { key: MenuKey; label: string; items: NavItem[]; active: boolean }[] = [
+    {
+      key: "services",
+      label: "Services",
+      items: serviceItems,
+      active:
+        !!pathname?.startsWith("/restaurants") ||
+        !!pathname?.startsWith("/clinics") ||
+        !!pathname?.startsWith("/fyp"),
+    },
+    { key: "products", label: "Products", items: productItems, active: false },
+  ];
+
   const trailingLinks = [
-    { label: "Blogs", href: "/blogs", activePrefix: "/blogs" },
-    { label: "About Us", href: "/about", activePrefix: "/about" },
+    { label: "Blogs", href: "/blogs" },
+    { label: "About Us", href: "/about" },
   ];
 
   const whatsappDirectUrl = getWhatsAppUrl(
     `Hi ${siteConfig.agencyName}! I want to discuss a custom website and automation for my business.`
   );
 
-  const isServicesActive =
-    pathname?.startsWith("/restaurants") ||
-    pathname?.startsWith("/clinics") ||
-    pathname?.startsWith("/fyp");
+  const renderDesktopItem = (item: NavItem, close: () => void) => {
+    const Icon = item.icon;
+    const isActive = !item.external && pathname?.startsWith(item.href);
+    const className = `group flex items-center gap-3 rounded-xl px-3 py-2.5 transition-colors ${
+      isActive ? "bg-primary-50 dark:bg-primary-500/10" : "hover:bg-slate-50 dark:hover:bg-brand-elevated"
+    }`;
+    const content = (
+      <>
+        <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-primary-500/25 bg-primary-500/10 text-primary-500 dark:text-primary-400 group-hover:bg-primary-500 group-hover:!text-white transition-colors">
+          <Icon className="h-4 w-4" />
+        </div>
+        <span
+          className={`text-sm font-semibold flex flex-1 items-center justify-between gap-2 ${
+            isActive
+              ? "text-primary-500 dark:text-primary-400"
+              : "text-slate-900 dark:text-white group-hover:text-primary-500 dark:group-hover:text-primary-400"
+          }`}
+        >
+          <span>{item.label}</span>
+          {item.external && (
+            <ExternalLink className="h-3.5 w-3.5 text-slate-400 group-hover:text-primary-500 shrink-0" />
+          )}
+        </span>
+      </>
+    );
+    return item.external ? (
+      <a key={item.href} href={item.href} target="_blank" rel="noopener noreferrer" role="menuitem" onClick={close} className={className}>
+        {content}
+      </a>
+    ) : (
+      <Link key={item.href} href={item.href} role="menuitem" onClick={close} className={className}>
+        {content}
+      </Link>
+    );
+  };
+
+  const renderMobileItem = (item: NavItem) => {
+    const Icon = item.icon;
+    const className =
+      "flex items-center justify-between rounded-xl px-3 py-2 text-sm font-medium text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-brand-elevated hover:text-primary-500 transition-colors";
+    const inner = (
+      <span className="flex items-center gap-2.5">
+        <Icon className="h-4 w-4 text-primary-500 dark:text-primary-400 shrink-0" />
+        <span>{item.label}</span>
+      </span>
+    );
+    return item.external ? (
+      <a key={item.href} href={item.href} target="_blank" rel="noopener noreferrer" onClick={() => setMobileMenuOpen(false)} className={className}>
+        {inner}
+        <ExternalLink className="h-3.5 w-3.5 text-slate-400" />
+      </a>
+    ) : (
+      <Link key={item.href} href={item.href} onClick={() => setMobileMenuOpen(false)} className={className}>
+        {inner}
+        <ArrowRight className="h-3.5 w-3.5 text-slate-400" />
+      </Link>
+    );
+  };
+
+  const linkClass = (active: boolean) =>
+    `text-sm font-medium transition-colors ${
+      active
+        ? "text-primary-500 dark:text-primary-400 font-semibold"
+        : "text-slate-600 dark:text-slate-300 hover:text-primary-500 dark:hover:text-primary-400"
+    }`;
 
   return (
     <header className="sticky top-0 z-50 w-full px-4 sm:px-6 lg:px-8 pt-3 sm:pt-4 pointer-events-none">
@@ -119,129 +186,51 @@ export default function Navbar() {
           </div>
         </Link>
 
-        {/* Desktop Navigation Links: Home | Services | Contact | Blogs | About Us */}
-        <nav className="hidden items-center gap-7 md:flex">
-          <Link
-            href="/"
-            className={`text-sm font-medium transition-colors ${
-              pathname === "/"
-                ? "text-primary-500 dark:text-primary-400 font-semibold"
-                : "text-slate-600 dark:text-slate-300 hover:text-primary-500 dark:hover:text-primary-400"
-            }`}
-          >
+        {/* Desktop Navigation: Home | Services | Products | Blogs | About Us */}
+        <nav ref={navRef} className="hidden items-center gap-7 md:flex">
+          <Link href="/" className={linkClass(pathname === "/")}>
             Home
           </Link>
 
-          {/* Services Dropdown */}
-          <div
-            ref={dropdownRef}
-            className="relative"
-            onMouseEnter={() => setServicesOpen(true)}
-            onMouseLeave={() => setServicesOpen(false)}
-          >
-            <button
-              type="button"
-              onClick={() => setServicesOpen((prev) => !prev)}
-              aria-expanded={servicesOpen}
-              aria-haspopup="menu"
-              className={`inline-flex items-center gap-1.5 py-1.5 text-sm font-medium transition-colors ${
-                isServicesActive
-                  ? "text-primary-500 dark:text-primary-400 font-semibold"
-                  : "text-slate-600 dark:text-slate-300 hover:text-primary-500 dark:hover:text-primary-400"
-              }`}
+          {dropdowns.map((menu) => (
+            <div
+              key={menu.key}
+              className="relative"
+              onMouseEnter={() => setOpenMenu(menu.key)}
+              onMouseLeave={() => setOpenMenu(null)}
             >
-              <span>Services</span>
-              <ChevronDown
-                className={`h-3.5 w-3.5 transition-transform duration-200 ${
-                  servicesOpen ? "rotate-180" : ""
-                }`}
-              />
-            </button>
+              <button
+                type="button"
+                onClick={() => setOpenMenu((prev) => (prev === menu.key ? null : menu.key))}
+                aria-expanded={openMenu === menu.key}
+                aria-haspopup="menu"
+                className={`inline-flex items-center gap-1.5 py-1.5 ${linkClass(menu.active)}`}
+              >
+                <span>{menu.label}</span>
+                <ChevronDown
+                  className={`h-3.5 w-3.5 transition-transform duration-200 ${
+                    openMenu === menu.key ? "rotate-180" : ""
+                  }`}
+                />
+              </button>
 
-            {servicesOpen && (
-              <div role="menu" className="absolute left-0 top-full pt-3 w-72 z-50">
-                <div className="rounded-2xl border border-slate-200 dark:border-brand-border bg-white dark:bg-brand-surface p-2 shadow-2xl">
-                  <div className="space-y-1">
-                    {serviceItems.map((item) => {
-                      const Icon = item.icon;
-                      const isActive = !item.external && pathname?.startsWith(item.href);
-                      const content = (
-                        <>
-                          <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-primary-500/25 bg-primary-500/10 text-primary-500 dark:text-primary-400 group-hover:bg-primary-500 group-hover:!text-white transition-colors">
-                            <Icon className="h-4 w-4" />
-                          </div>
-                          <span
-                            className={`text-sm font-semibold flex flex-1 items-center justify-between gap-2 ${
-                              isActive
-                                ? "text-primary-500 dark:text-primary-400"
-                                : "text-slate-900 dark:text-white group-hover:text-primary-500 dark:group-hover:text-primary-400"
-                            }`}
-                          >
-                            <span>{item.label}</span>
-                            {item.external && (
-                              <ExternalLink className="h-3.5 w-3.5 text-slate-400 group-hover:text-primary-500 shrink-0" />
-                            )}
-                          </span>
-                        </>
-                      );
-
-                      const itemClassName = `group flex items-center gap-3 rounded-xl px-3 py-2.5 transition-colors ${
-                        isActive
-                          ? "bg-primary-50 dark:bg-primary-500/10"
-                          : "hover:bg-slate-50 dark:hover:bg-brand-elevated"
-                      }`;
-
-                      if (item.external) {
-                        return (
-                          <a
-                            key={item.href}
-                            href={item.href}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            role="menuitem"
-                            onClick={() => setServicesOpen(false)}
-                            className={itemClassName}
-                          >
-                            {content}
-                          </a>
-                        );
-                      }
-
-                      return (
-                        <Link
-                          key={item.href}
-                          href={item.href}
-                          role="menuitem"
-                          onClick={() => setServicesOpen(false)}
-                          className={itemClassName}
-                        >
-                          {content}
-                        </Link>
-                      );
-                    })}
+              {openMenu === menu.key && (
+                <div role="menu" className="absolute left-0 top-full pt-3 w-72 z-50">
+                  <div className="rounded-2xl border border-slate-200 dark:border-brand-border bg-white dark:bg-brand-surface p-2 shadow-2xl">
+                    <div className="space-y-1">
+                      {menu.items.map((item) => renderDesktopItem(item, () => setOpenMenu(null)))}
+                    </div>
                   </div>
                 </div>
-              </div>
-            )}
-          </div>
+              )}
+            </div>
+          ))}
 
-          {trailingLinks.map((link) => {
-            const isActive =
-              link.activePrefix !== "/#contact" && pathname?.startsWith(link.activePrefix);
-            return (
-              <Link
-                key={link.label}
-                href={link.href}
-                className={`text-sm font-medium transition-colors ${
-                  isActive
-                    ? "text-primary-500 dark:text-primary-400 font-semibold"
-                    : "text-slate-600 dark:text-slate-300 hover:text-primary-500 dark:hover:text-primary-400"
-                }`}
-              >
-                {link.label}
-              </Link>
-            );
-          })}
+          {trailingLinks.map((link) => (
+            <Link key={link.label} href={link.href} className={linkClass(!!pathname?.startsWith(link.href))}>
+              {link.label}
+            </Link>
+          ))}
         </nav>
 
         {/* Header Actions */}
@@ -258,7 +247,6 @@ export default function Navbar() {
             Contact Us
           </a>
 
-          {/* Mobile Hamburger Button */}
           <button
             type="button"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
@@ -283,63 +271,28 @@ export default function Navbar() {
               <ArrowRight className="h-4 w-4 text-slate-400" />
             </Link>
 
-            <div>
-              <button
-                type="button"
-                onClick={() => setMobileServicesOpen((prev) => !prev)}
-                aria-expanded={mobileServicesOpen}
-                className="flex w-full items-center justify-between rounded-xl px-3 py-2.5 text-sm font-medium text-slate-800 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-brand-elevated hover:text-primary-500 transition-colors"
-              >
-                <span>Services</span>
-                <ChevronDown
-                  className={`h-4 w-4 transition-transform duration-200 ${
-                    mobileServicesOpen ? "rotate-180" : ""
-                  }`}
-                />
-              </button>
-
-              {mobileServicesOpen && (
-                <div className="mt-1 ml-3 pl-3 border-l border-slate-200 dark:border-brand-border space-y-1">
-                  {serviceItems.map((item) => {
-                    const Icon = item.icon;
-                    const mobileClassName =
-                      "flex items-center justify-between rounded-xl px-3 py-2 text-sm font-medium text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-brand-elevated hover:text-primary-500 transition-colors";
-                    if (item.external) {
-                      return (
-                        <a
-                          key={item.href}
-                          href={item.href}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          onClick={() => setMobileMenuOpen(false)}
-                          className={mobileClassName}
-                        >
-                          <span className="flex items-center gap-2.5">
-                            <Icon className="h-4 w-4 text-primary-500 dark:text-primary-400 shrink-0" />
-                            <span>{item.label}</span>
-                          </span>
-                          <ExternalLink className="h-3.5 w-3.5 text-slate-400" />
-                        </a>
-                      );
-                    }
-                    return (
-                      <Link
-                        key={item.href}
-                        href={item.href}
-                        onClick={() => setMobileMenuOpen(false)}
-                        className={mobileClassName}
-                      >
-                        <span className="flex items-center gap-2.5">
-                          <Icon className="h-4 w-4 text-primary-500 dark:text-primary-400 shrink-0" />
-                          <span>{item.label}</span>
-                        </span>
-                        <ArrowRight className="h-3.5 w-3.5 text-slate-400" />
-                      </Link>
-                    );
-                  })}
-                </div>
-              )}
-            </div>
+            {dropdowns.map((menu) => (
+              <div key={menu.key}>
+                <button
+                  type="button"
+                  onClick={() => setMobileOpen((prev) => ({ ...prev, [menu.key]: !prev[menu.key] }))}
+                  aria-expanded={mobileOpen[menu.key]}
+                  className="flex w-full items-center justify-between rounded-xl px-3 py-2.5 text-sm font-medium text-slate-800 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-brand-elevated hover:text-primary-500 transition-colors"
+                >
+                  <span>{menu.label}</span>
+                  <ChevronDown
+                    className={`h-4 w-4 transition-transform duration-200 ${
+                      mobileOpen[menu.key] ? "rotate-180" : ""
+                    }`}
+                  />
+                </button>
+                {mobileOpen[menu.key] && (
+                  <div className="mt-1 ml-3 pl-3 border-l border-slate-200 dark:border-brand-border space-y-1">
+                    {menu.items.map(renderMobileItem)}
+                  </div>
+                )}
+              </div>
+            ))}
 
             {trailingLinks.map((link) => (
               <Link
